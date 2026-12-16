@@ -134,11 +134,11 @@ test('explores cuts, sauces, co-founders, FAQ and gallery with keyboard', async 
   await page.keyboard.press('Escape')
   await page.goto(pageUrl('store'))
   await page.locator('#gallery').getByRole('button',{name:'SPACE',exact:true}).click()
-  await expect(page.locator('.gallery-tile')).toHaveCount(6)
+  await expect(page.locator('.gallery-tile')).toHaveCount(7)
   await page.locator('.gallery-tile').first().click()
-  await expect(page.getByRole('dialog')).toContainText('1 / 6')
+  await expect(page.getByRole('dialog')).toContainText('1 / 7')
   await page.keyboard.press('ArrowRight')
-  await expect(page.getByRole('dialog')).toContainText('2 / 6')
+  await expect(page.getByRole('dialog')).toContainText('2 / 7')
   await page.keyboard.press('Escape')
   await expect(page.locator('.gallery-tile').first()).toBeFocused()
   await page.goto(pageUrl('reservation'))
@@ -188,8 +188,8 @@ test('loads production assets at all six requested viewport widths', async ({pag
   await page.screenshot({path:'screenshots/homepage-desktop.png',fullPage:true})
 })
 
-test('handles touch lightbox navigation and missing images', async ({browser}) => {
-  const context = await browser.newContext({viewport:{width:390,height:844}, hasTouch:true, reducedMotion:'reduce'})
+test('handles touch lightbox navigation and missing images', async ({browser,baseURL}) => {
+  const context = await browser.newContext({baseURL,viewport:{width:390,height:844}, hasTouch:true, reducedMotion:'reduce'})
   try {
     const page = await context.newPage()
     await page.route('**/images/hero-mobile.webp',route => route.abort())
@@ -259,4 +259,69 @@ test('navigates with native history and opens new pages at the top', async ({pag
   await expect(page.locator('h1')).toHaveText('시그니처')
   await page.locator('header .logo').click()
   await expect(page.locator('#home')).toBeVisible()
+})
+
+test('renders all seven pages at eight viewport widths and decodes garden imagery', async ({page}) => {
+  test.setTimeout(150_000)
+  for (const width of [360,390,430,768,1024,1280,1440,1920]) {
+    await page.setViewportSize({width,height:900})
+    for (const id of ['home', ...navigation] as const) {
+      await page.goto(pageUrl(id))
+      await page.evaluate(() => document.fonts.ready)
+      await expect(page.locator('h1')).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), id + ' at ' + width).toBe(width)
+      const hero = page.locator(id === 'home' ? '.hero picture img' : '.page-hero-image')
+      expect(await hero.evaluate(async (image: HTMLImageElement) => {await image.decode(); return image.naturalWidth})).toBeGreaterThanOrEqual(800)
+      if ([390,1440].includes(width)) {
+        const images = await page.locator('main img').evaluateAll(async nodes => Promise.all(nodes.map(async node => {
+          const image = node as HTMLImageElement
+          image.loading = 'eager'
+          await image.decode()
+          return image.currentSrc
+        })))
+        expect(images.every(src => !src.includes('placeholder.svg')), id+' image fallback at '+width).toBe(true)
+      }
+    }
+  }
+})
+
+test('shows 29 distinct food photos, filters garden specials and enlarges the original', async ({page}) => {
+  await page.setViewportSize({width:1440,height:960})
+  await page.goto(pageUrl('menu'))
+  await expect(page.locator('.menu-row')).toHaveCount(29)
+  const photos = page.locator('.menu-entry img')
+  await expect(photos).toHaveCount(29)
+  const results = await photos.evaluateAll(async images => {
+    return Promise.all(images.map(async node => {
+      const image = node as HTMLImageElement
+      image.loading = 'eager'
+      await image.decode()
+      return {src:image.currentSrc, width:image.naturalWidth}
+    }))
+  })
+  expect(new Set(results.map(result => result.src)).size).toBe(29)
+  expect(results.every(result => result.width >= 300 && !result.src.includes('placeholder'))).toBe(true)
+  await page.getByRole('button',{name:'가든 스페셜',exact:true}).click()
+  await expect(page.locator('.menu-row')).toHaveCount(2)
+  await page.locator('.menu-entry').first().click()
+  await page.getByRole('button',{name:/음식 사진 크게 보기/}).click()
+  const dialog=page.getByRole('dialog')
+  expect(await dialog.locator('img').evaluate(async (image: HTMLImageElement) => {await image.decode(); return image.naturalWidth})).toBeGreaterThanOrEqual(1200)
+  await page.keyboard.press('Escape')
+  await expect(dialog).not.toBeVisible()
+})
+
+test('keeps English pages readable and navigable on desktop and mobile', async ({page}) => {
+  test.setTimeout(90_000)
+  for (const width of [360, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({width,height:900})
+    await page.goto(path)
+    await page.getByRole('button',{name:'EN',exact:true}).click()
+    for (const id of ['home', ...navigation] as const) {
+      await page.goto(pageUrl(id))
+      await expect(page.locator('html')).toHaveAttribute('lang','en')
+      await expect(page.locator('h1')).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), 'English '+id+' at '+width).toBe(width)
+    }
+  }
 })

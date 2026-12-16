@@ -2,8 +2,8 @@ import {pair} from './data'
 
 export const principles = [
   ['grill', pair('불을 이해하다.', 'Understand the fire.'), pair('숯의 열과 재료의 결을 읽어 가장 맛있는 순간에 멈춥니다.', 'Read the heat and the grain, then stop at the moment that tastes best.')],
-  ['belly', pair('맛을 설계하다.', 'Build the flavor.'), pair('고기마다 다른 온도와 소스를 만나도록 한 점 한 점 설계합니다.', 'Each cut meets its own heat and its own sauce.')],
-  ['dining', pair('사람을 연결하다.', 'Bring people together.'), pair('서로의 이야기에 집중할 수 있도록 불 앞의 수고를 덜어드립니다.', 'We take care of the grill so you can stay with the conversation.')],
+  ['belly-premium', pair('맛을 설계하다.', 'Build the flavor.'), pair('고기마다 다른 온도와 소스를 만나도록 한 점 한 점 설계합니다.', 'Each cut meets its own heat and its own sauce.')],
+  ['dining-portrait', pair('사람을 연결하다.', 'Bring people together.'), pair('서로의 이야기에 집중할 수 있도록 불 앞의 수고를 덜어드립니다.', 'We take care of the grill so you can stay with the conversation.')],
 ] as const
 export const courses = [
   ['順火', 'belly-premium', pair('순화', 'Sunhwa'), pair('숙성 꽃삼겹', 'Aged pork belly'), pair('숯불 그릴링', 'Charcoal grilling'), pair('첫 점은 그대로, 다음 점은 숯향 소금을 살짝 찍어 지방의 단맛을 비교해 보세요.', 'Try the first bite plain, then add a pinch of charcoal salt to bring out the sweet rendered fat.')],
@@ -24,9 +24,11 @@ export const advantages = [
 ] as const
 export const spaces = [
   ['dining-portrait', pair('메인 다이닝', 'Main dining'), pair('화로를 중심으로 펼쳐지는 따뜻한 테이블.', 'Warm tables set around the hearth.')],
+  ['garden-exterior', pair('가든 레스토랑 외관', 'Garden restaurant exterior'), pair('아이보리 석재와 녹음이 어우러진 자연스러운 입구.', 'An inviting limestone entrance framed by greenery.')],
   ['private', pair('프라이빗 룸', 'Private room'), pair('조용한 대화를 위한 독립 공간.', 'A dedicated room for quieter conversations.')],
-  ['grill', pair('숯불 그릴링 공간', 'Charcoal grill'), pair('숯의 열기와 그릴링의 리듬이 살아 있는 곳.', 'A close look at the rhythm of the fire.')],
+  ['garden-terrace', pair('가든 테라스', 'Garden terrace'), pair('정원과 자연광 사이에서 여유롭게 식사하는 야외 공간.', 'An outdoor table between greenery and soft daylight.')],
   ['bar', pair('바와 웨이팅 라운지', 'Bar & lounge'), pair('식사의 시작을 한 잔과 함께.', 'Begin the evening with a drink.')],
+  ['station', pair('오픈 그릴 스테이션', 'Open grill station'), pair('숯불과 정교한 그릴링을 위한 작업 공간.', 'A considered space for charcoal craft.')],
 ] as const
 export const faq = [
   [pair('직원이 직접 고기를 구워주나요?', 'Does someone grill at the table?'), pair('테이블에서 직원이 고기를 구워드리는 서비스를 구상했습니다.', 'The concept includes tableside grilling by the team.')],

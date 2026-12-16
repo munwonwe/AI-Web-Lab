@@ -72,8 +72,9 @@ function renderMenu() {
   update('mode-filter', controls('mode',[w('전체 메뉴','Full menu'),w('추천 메뉴','Recommended'),w('찜한 메뉴','Favorites')],modeKeys.indexOf(mode)))
   const items = filterMenu(category,query,mode,favorites)
   byId('menu-count').textContent = w(`${items.length}개 메뉴`,`${items.length} items`)
-  const groups = categories.slice(1).map((name,index) => {
-    const sectionItems = category ? (category === index + 1 ? items : []) : items.filter(item => item.category === index + 1)
+  const groups = [1,3,2,9,4,5,6,7,8].map(index => {
+    const name = categories[index]
+    const sectionItems = category ? (category === index ? items : []) : items.filter(item => item.category === index)
     return sectionItems.length ? `<section class="menu-group"><h3>${view.t(name)}</h3><div class="menu-items">${sectionItems.map(item => menuRow(item,favorites.has(item.id))).join('')}</div></section>` : ''
   })
   update('menu-list',items.length ? groups.join('') : `<p>${w('조건에 맞는 메뉴가 없습니다.','No items match these filters.')}</p>`)
@@ -178,7 +179,7 @@ function renderCut() {
   const path = animal
     ? 'M33 31 14 26 19 39 8 47 12 63 31 62 44 78 44 105 57 105 63 82 107 82 120 105 132 105 127 71 137 52 151 59 150 45 139 41 123 26 58 25 43 32 42 16 35 18Z'
     : 'M17 48 5 49 6 66 27 70 41 83 42 102 57 102 58 83 109 83 122 102 135 102 130 78 142 64 143 48 137 35 118 23 63 23 42 29 32 19 25 25 29 39Z'
-  update('animal-diagram',`<div class="diagram"><svg viewBox="0 0 158 116" role="img" aria-label="${w('부위 개념도','Illustrated cut map')}"><path d="${path}" fill="#33231b" stroke="#c7a16a" stroke-width="1.4"/></svg>${cuts.map((cut,index) => cut.animal === animal ? `<button data-action="cut" data-id="${index}" aria-label="${t(cut.name)}" aria-pressed="${index === cutIndex}" style="left:${cut.x}%;top:${cut.y}%">${t(cut.name)}</button>` : '').join('')}</div>`)
+  update('animal-diagram',`<div class="diagram"><svg viewBox="0 0 158 116" role="img" aria-label="${w('부위 개념도','Illustrated cut map')}"><path d="${path}" fill="#a5b39a" stroke="#344d3b" stroke-width="1.4"/></svg>${cuts.map((cut,index) => cut.animal === animal ? `<button data-action="cut" data-id="${index}" aria-label="${t(cut.name)}" aria-pressed="${index === cutIndex}" style="left:${cut.x}%;top:${cut.y}%">${t(cut.name)}</button>` : '').join('')}</div>`)
   const cut = cuts[cutIndex]
   const labels = [[w('식감','Texture'),t(cut.texture)],[w('풍미','Flavor'),t(cut.flavor)],[w('지방','Fat'),t(cut.fat)],[w('추천 소스','Sauce'),t(sauces[cut.sauce].name)],[w('추천 사이드','Side'),t(itemById(cut.side)!.name)]]
   update('cut-details',`<p class="eyebrow">${cut.name[1]}</p><h3>${t(cut.name)}</h3><dl>${labels.map(([label,value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`)
@@ -224,7 +225,7 @@ function observe() {
 }
 function onScroll() {
   document.querySelector('.top')?.classList.toggle('scrolled',scrollY > 28)
-  if (page === 'home' && !reduced.matches && scrollY < innerHeight) byId('home').style.setProperty('--scroll',String(scrollY * .14) + 'px')
+
 }
 
 function showDialog(title: string, content: string, isLightbox = false) {
@@ -233,6 +234,7 @@ function showDialog(title: string, content: string, isLightbox = false) {
   if (!box.open) dialogTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
   lightbox = isLightbox
   box.classList.toggle('lightbox',isLightbox)
+  box.classList.remove('food-zoom')
   update('dialog-content',`<button class="icon-button close-dialog" data-action="close" aria-label="${w('닫기','Close')}">×</button><h2 id="dialog-heading">${title}</h2>${content}`)
   if (!box.open) box.showModal()
   box.querySelector<HTMLElement>('.close-dialog')?.focus()
@@ -241,7 +243,7 @@ function itemDetail(item: MenuItem) {
   const {t,w,money} = view
   const pairing = pairings[item.id]
   const pairingText = pairing ? `<p><strong>${w('추천 페어링','Suggested pairing')}</strong><br>${t(sauces[pairing.sauce].name)} · ${t(itemById(pairing.side)!.name)} · ${t(itemById(pairing.drink)!.name)}</p>` : ''
-  showDialog(t(item.name),`<figure>${img(item.image,t(item.name))}${item.image ? `<figcaption>${t(concept)} · ${item.imageSource}</figcaption>` : ''}</figure><p>${t(item.summary)}. ${t(item.description)}</p><p><strong>${money(item.price)}</strong> · ${t(item.unit)}${item.spicy ? ' · '+w('매운맛','Spicy') : ''}</p>${pairingText}<p class="concept-note">${w('가격·중량·조리법은 콘셉트 기준입니다.','Price, portion and preparation are for this dining concept.')}</p><p>${w('알레르기 정보는 레시피 확정 전 참고 사항입니다.','Allergen notes are provisional.') } ${t(item.allergens)}</p><button class="button primary" data-action="add" data-id="${item.id}">${w('계산기에 추가','Add to estimate')}</button><p id="detail-feedback" role="status"></p>`)
+  showDialog(t(item.name),`<figure>${img(item.image,t(item.name))}${item.image ? `<figcaption>${t(concept)} · ${item.imageSource}</figcaption>` : ''}</figure><button type="button" class="button image-zoom-button" data-action="food-zoom" data-id="${item.id}">${w('음식 사진 크게 보기','Enlarge food photo')} ↗</button><p>${t(item.summary)}. ${t(item.description)}</p><p><strong>${money(item.price)}</strong> · ${t(item.unit)}${item.spicy ? ' · '+w('매운맛','Spicy') : ''}</p>${pairingText}<p class="concept-note">${w('가격·중량·조리법은 콘셉트 기준입니다.','Price, portion and preparation are for this dining concept.')}</p><p>${w('알레르기 정보는 레시피 확정 전 참고 사항입니다.','Allergen notes are provisional.') } ${t(item.allergens)}</p><button class="button primary" data-action="add" data-id="${item.id}">${w('계산기에 추가','Add to estimate')}</button><p id="detail-feedback" role="status"></p>`)
 }
 function showGallery(index: number, focusAction?: string) {
   const list = activeGallery()
@@ -428,6 +430,14 @@ app.addEventListener('click',event => {
     case 'detail': {
       const item = itemById(id)
       if (item) itemDetail(item)
+      break
+    }
+    case 'food-zoom': {
+      const item = itemById(id)
+      if (item) {
+        showDialog(view.t(item.name),`<figure>${img(item.image,view.t(item.name))}<figcaption>${view.t(concept)}</figcaption></figure><button type="button" class="button" data-action="detail" data-id="${item.id}">${view.w('메뉴 상세로 돌아가기','Back to menu details')}</button>`)
+        dialog().classList.add('food-zoom')
+      }
       break
     }
     case 'booking-add': {

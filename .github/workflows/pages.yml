@@ -75,4 +75,4 @@ jobs:
           done
           exit 1
       - name: Verify routes, menu and reservation on GitHub Pages
-        run: npx playwright test --grep 'serves all seven|navigates, translates|calculates, validates'
+        run: npx playwright test --grep 'serves all seven|navigates, translates|calculates, validates|shows 29 distinct'

@@ -3,11 +3,19 @@ import {advantages, courses, faq, principles, spaces, steps} from './content'
 import {navigation, pages, pageUrl, release, siteBase, type Page} from './site'
 import {formatWon} from './model'
 import {bookingMarkup} from './reservation'
+import {imageWidths} from './image-widths'
 
 export const html = (s: string) => s.replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char] ?? char))
 export const asset = (path: string) => siteBase + path
-export const img = (file: string, alt: string, css = '') => file ? `<img class="${css}" src="${asset('images/' + file + '.webp')}" alt="${html(alt)}" loading="lazy" decoding="async" width="356" height="356">` : `<img class="${css}" src="${asset('images/placeholder.svg')}" alt="" loading="lazy" width="640" height="400">`
-const thumbnailImages = new Set(['duet','mojito','platter-premium','eggs','soda','mixed','belly-premium','triple','steak-premium','neck-premium','ribs-premium'])
+export const img = (file: string, alt: string, css = '') => file ? `<img class="${css}" src="${asset('images/' + file + '.webp')}" alt="${html(alt)}" loading="lazy" decoding="async" width="1536" height="1024">` : `<img class="${css}" src="${asset('images/placeholder.svg')}" alt="" loading="lazy" width="640" height="400">`
+const menuPhoto = (file: string, alt: string) => {
+  const width = imageWidths[file]
+  const source = asset('images/' + file + '.webp')
+  const card = asset('images/' + file + '-card.webp')
+  return width && width >= 640
+    ? `<img src="${card}" srcset="${card} 640w, ${source} ${width}w" sizes="auto, (max-width:560px) calc(100vw - 44px), (max-width:950px) 44vw, 28vw" alt="${html(alt)}" loading="lazy" decoding="async" width="640" height="480">`
+    : img(file,alt)
+}
 export const generalDialog = () => '<dialog id="detail" aria-labelledby="dialog-heading"><div id="dialog-content"></div></dialog>'
 export const logo = () => `<img src="${asset('icons/symbol.svg')}" alt="" width="46" height="46"><span><b>화로삼중</b><small>HWARO SAMJUNG</small></span>`
 export function views(lang: 0 | 1) {
@@ -35,14 +43,14 @@ export function views(lang: 0 | 1) {
     </section>`
   }
   const home = () => `      <section class="hero" id="home" aria-labelledby="hero-title">
-        <picture><source media="(max-width:700px)" srcset="${asset('images/hero-mobile.webp')}"><img src="${asset('images/hero.webp')}" alt="${w('숯불 그릴 위에서 익는 두툼한 고기', 'Thick cuts searing on a charcoal grill')}" fetchpriority="high" width="1536" height="1024"></picture>
-        <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <picture><source media="(max-width:700px)" srcset="${asset('images/hero-mobile.webp')}"><img src="${asset('images/hero.webp')}" alt="${w('햇살과 녹음이 어우러진 화로삼중 가든 다이닝 콘셉트', 'Sunlit Hwaro Samjung garden dining concept')}" fetchpriority="high" width="1536" height="1024"></picture>
+
         <div class="hero-inner">
-          <p class="eyebrow hero-kicker"><span></span> CONTEMPORARY KOREAN CHARCOAL DINING</p>
+          <p class="eyebrow hero-kicker"><span></span> PREMIUM GARDEN DINING</p>
           <h1 id="hero-title">${w('세 사람이 완성한<br><em>하나의 불맛.</em>', 'Three minds.<br><em>One fire.</em>')}</h1>
           <p class="hero-english">${brand.slogan}</p>
-          <p class="hero-description">${w('좋은 고기, 정성스러운 그릴링, 오래 기억될 식탁.', 'Exceptional cuts, thoughtful grilling, a table worth remembering.')}</p>
-          <div class="hero-actions"><a class="button primary" href="${pageUrl('menu')}">${w('메뉴 둘러보기','Explore menu')} <span aria-hidden="true">↗</span></a><a class="button" href="${pageUrl('signature')}">${w('시그니처 경험','Signature experience')} <span aria-hidden="true">→</span></a><a class="hero-reserve" href="${pageUrl('reservation')}">${reserve}</a></div>
+          <p class="hero-description">${w('정원에 스미는 햇살, 숯불에 피어나는 풍미. 오래 기억될 식탁으로 초대합니다.', 'Sunlight in the garden, flavor over charcoal. A table worth remembering.')}</p>
+          <div class="hero-actions"><a class="button primary" href="${pageUrl('menu')}">${w('메뉴 둘러보기','Explore menu')} <span aria-hidden="true">↗</span></a><a class="button" href="${pageUrl('reservation')}">${reserve} <span aria-hidden="true">→</span></a><a class="hero-reserve" href="${pageUrl('signature')}">${w('시그니처 경험','Signature experience')}</a></div>
         </div>
         <div class="hero-bottom"><a href="#home-signature"><i></i> SCROLL TO EXPLORE</a><span>火爐三重 <b></b> ${t(concept)}</span></div>
       </section>
@@ -63,10 +71,16 @@ export function views(lang: 0 | 1) {
           <a class="text-link" href="${pageUrl('brand')}">${t(pages.brand.label)} ↗</a>
         </div>
       </section>
+      <section class="band garden-menu-preview" id="home-menu-preview">
+        <div class="shell">
+          <div class="editorial-heading"><div>${title('FROM THE GARDEN & GRILL','자연과 불이 만나는 차림.','From the garden & grill.')}</div><a class="text-link" href="${pageUrl('menu')}">${w('전체 메뉴 보기','Explore the full menu')} ↗</a></div>
+          <div class="home-menu-dishes">${['steak','garden-salad','garden-dessert'].map(id => {const dish=menu.find(item=>item.id===id)!;return `<article>${photo(dish.image,t(dish.name))}<h3>${t(dish.name)}</h3><p>${t(dish.summary)}</p><a class="text-link" href="${pageUrl('menu')}">${money(dish.price)} ↗</a></article>`}).join('')}</div>
+        </div>
+      </section>
       <section class="band paper" id="home-links">
         <div class="shell feature">
           <div>
-            ${title('THE DINING ROOM','불을 사이에 둔 공간.','A room around the fire.')}
+            ${title('THE GARDEN DINING ROOM','정원과 화로 사이.','Between garden and hearth.')}
             <p>${t(pages.store.description)}</p>
             <div class="hero-actions">
               <a class="button primary" href="${pageUrl('reservation')}">${reserve} ↗</a>
@@ -74,18 +88,18 @@ export function views(lang: 0 | 1) {
               <a class="text-link" href="${pageUrl('greeting')}">${w('공동 창립자 인사말','A welcome from the founders')} ↗</a>
             </div>
           </div>
-          ${photo('dining-portrait',w('다이닝 공간 콘셉트','Dining room concept'))}
+          ${photo('dining-portrait',w('햇살이 들어오는 가든 다이닝 공간 콘셉트','Sunlit garden dining room concept'))}
         </div>
       </section>`
   const sections = {
-    brand: () => section('brand','band paper brand',`<div class="shell"><div class="feature"><div>${title('THE ORIGIN','세 사람, 하나의 화로.','Three minds, one hearth.')}<p>${w('세 친구는 한 식탁에서 시작했습니다. 한 사람은 불을, 한 사람은 맛을, 또 한 사람은 손님이 머무는 시간을 생각했습니다. 각자의 전문성이 만나는 곳에 화로삼중의 식탁이 놓입니다.', 'Three friends began at one table. One thought about the fire, another about flavor, and the third about how guests spend their time. Where their crafts meet, the Hwaro Samjung table takes shape.')}</p><a class="text-link" href="${pageUrl('greeting')}">${w('공동 창립자 소개','Meet the co-founders')} ↗</a></div>${photo('dining-portrait',w('따뜻한 조명의 다이닝 콘셉트','Dining room under warm lights'))}</div><div class="principles">${principles.map(([file,heading,text]) => `<article>${photo(file,t(heading))}<h3>${t(heading)}</h3><p>${t(text)}</p></article>`).join('')}</div></div>`),
+    brand: () => section('brand','band paper brand',`<div class="shell"><div class="feature"><div>${title('THE ORIGIN','세 사람, 하나의 화로.','Three minds, one hearth.')}<p>${w('세 친구는 한 식탁에서 시작했습니다. 한 사람은 불을, 한 사람은 맛을, 또 한 사람은 손님이 머무는 시간을 생각했습니다. 각자의 전문성이 만나는 곳에 화로삼중의 식탁이 놓입니다.', 'Three friends began at one table. One thought about the fire, another about flavor, and the third about how guests spend their time. Where their crafts meet, the Hwaro Samjung table takes shape.')}</p><a class="text-link" href="${pageUrl('greeting')}">${w('공동 창립자 소개','Meet the co-founders')} ↗</a></div>${photo('dining-portrait',w('자연광과 녹음이 있는 다이닝 콘셉트','Dining room with natural light and greenery'))}</div><div class="principles">${principles.map(([file,heading,text]) => `<article>${photo(file,t(heading))}<h3>${t(heading)}</h3><p>${t(text)}</p></article>`).join('')}</div></div>`),
     signature: () => section('signature','band signature',`<div class="shell"><div class="feature reverse"><div>${title('TRIPLE FIRE EXPERIENCE','삼화삼미<small> 三火三味</small>','Triple Fire Experience')}<p>${w('세 가지 고기, 세 가지 그릴링, 세 가지 소스. 숯불에서 시작해 세 가지 풍미로 이어지는 화로삼중의 시그니처 코스입니다.', 'Three cuts, three grilling styles, three sauces. Our signature course follows charcoal through three distinct flavors.')}</p><p class="signature-price">${t(featured.unit)} <strong>${money(featured.price)}</strong></p><button class="button primary" data-action="detail" data-id="triple">${w('코스 상세보기','Explore the course')} ↗</button></div>${photo(featured.image,w('삼화삼미의 세 가지 숯불 코스','The three charcoal courses of Triple Fire'))}</div><ol class="courses">${courses.map(([symbol,file,name,cut,method,experience],i) => `<li>${photo(file,t(cut))}<div><p class="eyebrow">0${i+1} / ${symbol}</p><h3>${t(name)} · ${t(cut)}</h3><p>${t(method)} · ${t(sauces[i].name)}</p><p class="course-note">${t(experience)}</p></div></li>`).join('')}</ol><p class="course-pairing">${w('계란찜과 깻잎 비빔면을 곁들이고, 오미자 스파클링으로 마무리해 보세요. 오미자는 별도 주문입니다.', 'The course includes steamed egg and perilla noodles. Add an omija sparkling drink for a bright finish.')}</p><div class="inline-list">${menu.filter(item => item.signature && item.id !== 'triple').map(item => `<button type="button" data-action="detail" data-id="${item.id}"><span>${t(item.name)}</span><span>${money(item.price)} ↗</span></button>`).join('')}</div></div>`),
     philosophy: () => section('philosophy','band paper',`<div class="shell feature"><div>${title('THE CRAFT','좋은 한 점이 식탁에 오르기까지.','From the cut to the table.')}<ol class="timeline">${steps.map(step => `<li>${t(step)}</li>`).join('')}</ol></div>${photo('grill',w('불씨가 타오르는 숯불 화로','Glowing charcoal hearth'))}</div>`),
     why: () => section('why','band',`<div class="shell">${title('WHY HWARO SAMJUNG','화로삼중이 식탁을 대하는 방식.','How we look after the table.')}<div class="advantages">${advantages.map(([heading,text]) => `<article><h3>${t(heading)}</h3><p>${t(text)}</p></article>`).join('')}</div></div>`),
-    menu: () => section('menu','band paper',`<div class="shell"><div class="menu-feature feature reverse"><div>${title('THE CHARCOAL MENU','화로의 차림표','The charcoal menu')}<p>${w('두 가지 돼지고기부터 꽃갈비살까지, 불의 온도에 맞춰 차립니다.','From aged pork to marbled short rib, each cut is matched to the heat of the fire.')}</p><a class="text-link" href="${pageUrl('signature')}">${t(featured.name)} ↗</a></div>${photo('steak-premium', w('숯불에 구운 화심 버터 스테이크','Charcoal-seared Fire Heart Steak'))}</div><div class="menu-intro"><p>${w('가격·중량·조리법은 콘셉트 기준입니다.','Prices, portions and recipes are for this dining concept.')}</p><a class="text-link" href="#estimate">${order}<span id="estimate-count" aria-live="polite"></span> ↗</a></div><div class="menu-controls"><div id="category-filter" class="pills"></div><label for="menu-search">${w('메뉴 검색','Search menu')}</label><input id="menu-search" type="search" placeholder="${w('예: 꽃삼겹','e.g. pork belly')}"><div class="pills" id="mode-filter"></div></div><p id="menu-count" role="status"></p><div id="menu-list" class="menu-list"></div><div class="menu-footer"><button type="button" class="button" data-action="clear-favorites">${w('찜 목록 초기화','Clear favorites')}</button><a class="button primary" href="#estimate">${order} ↗</a></div></div>`),
+    menu: () => section('menu','band paper',`<div class="shell"><div class="menu-book-heading">${title('THE GARDEN MENU','정원과 화로의 차림표','The garden & grill menu')}<p>${w('숯불 고기와 정원의 싱그러움, 세심하게 구성한 코스와 사이드. 좋아하는 메뉴를 골라 식탁을 완성해 보세요.','Charcoal-grilled cuts, garden freshness and considered sides. Build your own table from the menu.')}</p></div><div class="menu-intro"><p>${w('가격·중량·조리법은 콘셉트 기준입니다.','Prices, portions and recipes are for this dining concept.')}</p><a class="text-link" href="#estimate">${order}<span id="estimate-count" aria-live="polite"></span> ↗</a></div><div class="menu-controls"><div id="category-filter" class="pills"></div><label for="menu-search">${w('메뉴 검색','Search menu')}</label><input id="menu-search" type="search" placeholder="${w('예: 꽃삼겹','e.g. pork belly')}"><div class="pills" id="mode-filter"></div></div><p id="menu-count" role="status"></p><div id="menu-list" class="menu-list"></div><div class="menu-footer"><button type="button" class="button" data-action="clear-favorites">${w('찜 목록 초기화','Clear favorites')}</button><a class="button primary" href="#estimate">${order} ↗</a></div></div>`),
     guide: () => section('guide','band',`<div class="shell feature"><div>${title('THE CUTS','고기 부위 가이드','A guide to the cuts')}<p>${w('부위의 대략적인 위치를 나타낸 개념도입니다.','The illustration shows approximate cut locations.')}</p><div class="pills" id="animal-filter"></div><div id="animal-diagram"></div></div><div id="cut-details" class="guide-details"></div></div>`),
     sauces: () => section('sauces','band paper',`<div class="shell feature reverse"><div>${title('THE THREE SAUCES','삼색화장','Three signature sauces')}<label for="sauce-select">${w('고기 선택','Choose a cut')}</label><select id="sauce-select">${options([cuts[0].name,cuts[1].name,cuts[2].name,menu[4].name])}</select><div id="sauce-result"></div><ul class="sauce-list">${sauces.map(sauce => `<li><i style="--sauce:${sauce.color}"></i><div><b>${t(sauce.name)}</b><p>${t(sauce.text)}</p></div></li>`).join('')}</ul></div>${photo('sauces', w('세 가지 시그니처 소스', 'Three signature sauces'))}</div>`),
-    space: () => section('space','band space',`<div class="shell">${title('THE DINING ROOM','불을 사이에 둔 공간.','A room around the fire.')}<div class="spaces">${spaces.map(([file,heading,text]) => `<article>${photo(file,t(heading))}<h3>${t(heading)}</h3><p>${t(text)}</p></article>`).join('')}</div></div>`),
+    space: () => section('space','band space',`<div class="shell">${title('THE GARDEN DINING ROOM','정원과 화로 사이.','Between garden and hearth.')}<div class="spaces">${spaces.map(([file,heading,text]) => `<article>${photo(file,t(heading))}<h3>${t(heading)}</h3><p>${t(text)}</p></article>`).join('')}</div></div>`),
     team: () => section('team','band paper',`<div class="shell">${title('THE FOUNDERS','화로를 함께 만든 세 사람.','The three behind the hearth.')}<p>${w('공동 창립자의 인삿말은 프로젝트용으로 작성된 창작 문구입니다.','Co-founder greetings were written for this fictional project.')}</p><div class="founders">${founders.map((person,i) => `<article><button class="portrait" type="button" data-action="founder" data-id="${i}" aria-label="${person.photo ? '' : person.initials + ' · '}${t(person.name)} ${person.role}">${person.photo ? img(person.photo,t(person.name)) : `<span>${person.initials}</span>`}</button><p class="eyebrow">${person.role} · ${w('공동 창립자','Co-founder')}</p><h3>${t(person.name)}</h3><p>${t(person.title)}</p><blockquote>“${t(person.quote)}”</blockquote></article>`).join('')}</div></div>`),
     organization: () => section('organization','band paper org-band',`<div class="shell">${title('GOVERNANCE','조직도','Organization')}<div class="org-root">${w('화로삼중 공동 창립 및 경영위원회','Hwaro Samjung Co-founders & Management Committee')}</div><div class="org">${founders.map((person,i) => `<article><button data-action="founder" data-id="${i}">${person.role} · ${t(person.name)} ↗</button><ul>${person.functions.map(role => `<li>${t(role)}</li>`).join('')}</ul></article>`).join('')}</div></div>`),
     gallery: () => section('gallery','band',`<div class="shell">${title('AT THE HEARTH','화로의 장면들.','Scenes from the hearth.')}<p>${w('음식과 공간을 구상한 콘셉트 이미지입니다.','Concept imagery for the dishes and space.')}</p><div class="pills" id="gallery-filter"></div><div class="gallery" id="gallery-grid"></div></div>`),
@@ -110,7 +124,7 @@ export function views(lang: 0 | 1) {
   const page = (id: Page) => `
     <a class="skip" href="#main">${w('본문으로 이동', 'Skip to content')}</a>
     <header class="top"><div class="top-inner">
-      <a class="logo" href="${pageUrl('home')}"${id === 'home' ? ' aria-current="page"' : ''} aria-label="화로삼중 HWARO SAMJUNG">${logo()}</a>
+      <a class="logo" href="${pageUrl('home')}"${id === 'home' ? ' aria-current="page"' : ''}>${logo()}</a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation">${w('탐색 메뉴', 'Navigation menu')} <span aria-hidden="true">☰</span></button>
       <nav id="navigation" aria-label="${w('주요 메뉴', 'Main navigation')}">${navigation.map(page => `<a href="${pageUrl(page)}"${id === page ? ' aria-current="page"' : ''}${page === 'reservation' ? ' class="nav-book"' : ''}>${t(pages[page].label)}</a>`).join('')}</nav>
       <div class="header-actions"><div class="languages" aria-label="${w('언어', 'Language')}">${controls('lang', ['KR', 'EN'], lang)}</div>
@@ -122,11 +136,11 @@ export function views(lang: 0 | 1) {
     <footer><div class="shell foot"><a class="logo" href="${pageUrl('home')}">${logo()}</a><div><p>${brand.slogan}</p><p>${founders.map(person => t(person.name)+' '+person.role).join(' · ')}</p></div><div><a href="${pageUrl('menu')}">${w('메뉴','Menu')}</a><a href="${pageUrl('brand')}">${w('브랜드 소개','About')}</a><button data-action="credits">${w('이미지 출처','Image credits')}</button></div></div><div class="shell copyright"><span>Copyright © 2026 HWARO SAMJUNG</span><span>Concept Website · v${release.split('.').slice(0,2).join('.')}</span></div></footer>
     ${generalDialog()}`
   function menuRow(item: MenuItem, favorite: boolean) {
-    return `<article class="menu-row"><button class="menu-entry" data-action="detail" data-id="${item.id}">${img(thumbnailImages.has(item.image) ? item.image + '-thumb' : item.image,t(item.name))}<span><strong>${t(item.name)}</strong><small>${t(item.unit)} · ${t(item.summary)}${item.signature ? ' · SIGNATURE' : ''}</small></span><b>${money(item.price)}</b></button><button class="icon-button" data-action="favorite" data-id="${item.id}" aria-label="${t(item.name)} ${w('찜하기','favorite')}" aria-pressed="${favorite}">${favorite ? '♥' : '♡'}</button><button class="icon-button" data-action="add" data-id="${item.id}" aria-label="${t(item.name)} ${w('계산기에 추가','add to estimate')}">+</button></article>`
+    return `<article class="menu-row"><button class="menu-entry" data-action="detail" data-id="${item.id}">${menuPhoto(item.image,t(item.name))}<span class="menu-entry-copy">${item.signature ? '<span class="menu-signature">SIGNATURE</span>' : ''}<strong>${t(item.name)}</strong><small class="menu-unit">${t(item.unit)}</small><small class="menu-summary">${t(item.summary)}</small><b>${money(item.price)}</b></span></button><div class="menu-entry-actions"><button class="icon-button" data-action="favorite" data-id="${item.id}" aria-label="${t(item.name)} ${w('찜하기','favorite')}" aria-pressed="${favorite}">${favorite ? '♥' : '♡'}</button><button class="menu-add" data-action="add" data-id="${item.id}" aria-label="${w('예상 주문에 담기','Add to estimate')}: ${t(item.name)}">+ ${w('예상 주문에 담기','Add to estimate')}</button></div></article>`
   }
-  const categoryButtons = (category: number) => controls('category',categories.map(t),category)
+  const categoryButtons = (category: number) => [0,1,3,2,9,4,5,6,7,8].map(index => `<button type="button" data-action="category" data-id="${index}" aria-pressed="${category === index}">${t(categories[index])}</button>`).join('')
   const galleryButtons = (category: number) => controls('gallery-category',[w('전체','All'),'FOOD','GRILL','SIDE','SPACE','DETAIL'],category)
   const galleryGrid = (items: readonly (typeof gallery[number])[]) => items.map(([file,category,label],index) => `<button class="gallery-tile" data-action="lightbox" data-id="${index}">${img(file,t(label))}<span><small>${category}</small><b>${t(label)}</b></span></button>`).join('')
-  const intro = () => `<dialog id="intro" aria-label="${w('브랜드 인트로','Brand introduction')}"><div class="intro-inner"><div class="intro-embers" aria-hidden="true"><i></i><i></i><i></i></div><img src="${asset('icons/logo.svg')}" alt="${t(brand.name)}" width="240" height="115"><p>${brand.slogan}</p><button class="button" data-action="skip-intro">${w('건너뛰기','Skip intro')}</button></div></dialog>`
+  const intro = () => `<dialog id="intro" aria-label="${w('브랜드 인트로','Brand introduction')}"><div class="intro-inner"><img src="${asset('icons/logo.svg')}" alt="${t(brand.name)}" width="240" height="115"><p>${brand.slogan}</p><button class="button" data-action="skip-intro">${w('건너뛰기','Skip intro')}</button></div></dialog>`
   return {t, w, money, controls, page, menuRow, categoryButtons, galleryButtons, galleryGrid, intro, reserve, order}
 }

@@ -4,9 +4,9 @@ import {readEstimate} from '../src/estimate-state'
 import {calculate, filterMenu, formatWon, localDate, validGuests} from '../src/model'
 
 describe('menu and estimate', () => {
-  it('defines 27 uniquely identified menu items with positive prices', () => {
-    expect(menu).toHaveLength(27)
-    expect(new Set(menu.map(item => item.id)).size).toBe(27)
+  it('defines 29 uniquely identified menu items with positive prices', () => {
+    expect(menu).toHaveLength(29)
+    expect(new Set(menu.map(item => item.id)).size).toBe(29)
     expect(menu.every(item => item.price > 0 && item.image)).toBe(true)
     expect(new Set(menu.map(item => item.image)).size).toBe(menu.length)
     expect(new Set(menu.map(item => item.description[0])).size).toBe(menu.length)

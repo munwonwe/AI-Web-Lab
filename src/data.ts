@@ -1,11 +1,11 @@
 export type Copy = readonly [string, string]
 export const pair = (ko: string, en: string): Copy => [ko, en]
 export const brand = {name: pair('화로삼중', 'Hwaro Samjung'), visit: pair('오픈 예정 · 위치와 운영 시간은 추후 안내합니다.', 'Opening planned. Location and hours will be announced.'), slogan: 'THREE MINDS. ONE FIRE.'}
-export const menuCategory = {signature:1, pork:2, beef:3, sets:4, sides:5, meals:6, drinks:7, desserts:8} as const
+export const menuCategory = {signature:1, pork:2, beef:3, sets:4, sides:5, meals:6, drinks:7, desserts:8, garden:9} as const
 export const categories = [
   pair('전체', 'All'), pair('화로삼중 시그니처', 'Hwaro signatures'), pair('숙성 돼지고기', 'Aged pork'),
   pair('프리미엄 소고기', 'Premium beef'), pair('세트 및 코스', 'Sets and courses'),
-  pair('시그니처 사이드', 'Signature sides'), pair('식사류', 'Meals'), pair('주류 및 음료', 'Drinks'), pair('디저트', 'Desserts'),
+  pair('시그니처 사이드', 'Signature sides'), pair('식사류', 'Meals'), pair('주류 및 음료', 'Drinks'), pair('디저트', 'Desserts'), pair('가든 스페셜', 'Garden specials'),
 ]
 export const artworkSource = 'OpenAI ImageGen'
 function item(id: string, name: Copy, price: number, category: number, image: string, summary: Copy, description: Copy, unit: Copy, allergens: Copy, recommended = false, signature = false, spicy = false) {
@@ -115,7 +115,7 @@ export const menu = [
     pair('1접시 · 1–2인', '1 dish · serves 1–2'), pair('달걀 가능', 'May contain egg'), true,
   ),
   item(
-    'noodles', pair('깻잎 페스토 비빔면', 'Perilla Pesto Noodles'), 10000, menuCategory.sides, 'noodles',
+    'noodles', pair('깻잎 페스토 비빔면', 'Perilla Pesto Noodles'), 10000, menuCategory.garden, 'noodles',
     pair('깻잎의 향을 담은 비빔면', 'Noodles dressed in aromatic perilla pesto'),
     pair(
       '깻잎과 견과를 간 페스토에 면을 버무려, 고기 사이에 신선한 향과 가벼운 씹는 맛을 더합니다.',
@@ -258,6 +258,18 @@ export const menu = [
     ),
     pair('1스쿱', '1 scoop'), dairy,
   ),
+  item(
+    'garden-salad', pair('숯불 가든 샐러드', 'Charcoal Garden Salad'), 12000, menuCategory.garden, 'garden-salad',
+    pair('직화 채소와 유자 참깨 드레싱', 'Charred garden vegetables and yuja sesame dressing'),
+    pair('아스파라거스, 애호박과 로메인을 숯불에 가볍게 굽고 방울토마토와 어린 잎을 더합니다. 유자 참깨 드레싱으로 고기의 여운을 산뜻하게 이어갑니다.', 'Lightly charred asparagus, zucchini and romaine meet cherry tomatoes and tender greens, finished with a bright yuja sesame dressing.'),
+    pair('1접시 · 1–2인', '1 dish · serves 1–2'), pair('참깨 가능', 'May contain sesame'),
+  ),
+  item(
+    'garden-dessert', pair('유자 정원 판나코타', 'Yuja Garden Panna Cotta'), 8500, menuCategory.desserts, 'garden-dessert',
+    pair('유자 젤과 부드러운 크림 디저트', 'Silky cream and bright yuja gel'),
+    pair('부드럽게 굳힌 크림 위에 유자 젤과 제철 과실을 곁들여 숯불 요리 다음의 가벼운 마무리를 제안합니다.', 'Silky set cream with a bright yuja gel and seasonal berries offers a gentle finish after the grill.'),
+    pair('1접시 · 1인', '1 dish · serves one'), dairy,
+  ),
 ]
 export type MenuItem = typeof menu[number]
 export const sauces = [
@@ -278,13 +290,13 @@ export const founders = [
 ]
 export const gallery = [
   ['steak-premium', 'FOOD', pair('숯불 스테이크', 'Charcoal steak')], ['grill', 'GRILL', pair('숯불과 불씨', 'Charcoal and embers')],
-  ['dining', 'SPACE', pair('메인 다이닝', 'Main dining room')], ['ribs-premium', 'FOOD', pair('꽃갈비살', 'Short rib')],
-  ['sides', 'SIDE', pair('시그니처 사이드', 'Signature sides')], ['sauces', 'DETAIL', pair('삼색화장', 'Three signature sauces')],
+  ['dining-portrait', 'SPACE', pair('메인 다이닝', 'Main dining room')], ['ribs-premium', 'FOOD', pair('꽃갈비살', 'Short rib')],
+  ['garden-salad', 'SIDE', pair('숯불 가든 샐러드', 'Charcoal garden salad')], ['sauces', 'DETAIL', pair('삼색화장', 'Three signature sauces')],
   ['private', 'SPACE', pair('프라이빗 룸', 'Private dining room')], ['bar', 'SPACE', pair('바와 웨이팅 라운지', 'Bar and waiting lounge')],
   ['belly-premium', 'FOOD', pair('꽃삼겹', 'Pork belly')], ['cocktail', 'DETAIL', pair('유자 하이볼', 'Yuja highball')],
   ['dessert', 'SIDE', pair('구운 파인애플', 'Grilled pineapple')], ['neck-premium', 'FOOD', pair('숯불 목살', 'Charcoal pork neck')],
   ['booth', 'SPACE', pair('다이닝 부스', 'Dining booth')], ['station', 'SPACE', pair('오픈 그릴 스테이션', 'Open grill station')],
-  ['grill', 'SPACE', pair('숯불 화로 공간', 'Charcoal hearth')], ['detail', 'DETAIL', pair('황동 화로 디테일', 'Brass hearth detail')],
+  ['garden-terrace', 'SPACE', pair('가든 테라스', 'Garden terrace')], ['garden-exterior', 'SPACE', pair('가든 레스토랑 외관', 'Garden restaurant exterior')],
 ] as const
 export const concept = pair('콘셉트 이미지', 'Concept imagery')
 export const demo = pair('본 예약은 데모 체험이며 실제 매장에 예약되지 않습니다.', 'This reservation is a demo and does not book a real table.')
