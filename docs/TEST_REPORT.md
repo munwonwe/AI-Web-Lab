@@ -84,3 +84,5 @@ Node.js 24.24.0, npm 11.21.3, Vite 7.3.8, Playwright 1.65.2, Chromium.
 
 접근성 자동 검사는 전수 수동 스크린리더 검사나 실제 기기 테스트를 대체하지 않습니다.
 공개 배포의 성공 여부는 해당 커밋의 GitHub Actions 실행과 실제 Pages URL에서 검증합니다.
+
+CI 재검증: 첫 GitHub Actions에서 Linux Chromium의 영문 홈 360px 조건에 2px 넘침이 관찰되어 배포가 차단되었습니다. 영문 모바일 내비게이션 버튼을 간결하게 조정하고, 좁은 뷰포트의 flex/grid 최소 폭과 글꼴 로딩 후 레이아웃 검증을 강화했습니다.

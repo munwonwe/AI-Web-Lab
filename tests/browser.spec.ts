@@ -320,6 +320,7 @@ test('keeps English pages readable and navigable on desktop and mobile', async (
     for (const id of ['home', ...navigation] as const) {
       await page.goto(pageUrl(id))
       await expect(page.locator('html')).toHaveAttribute('lang','en')
+      await page.evaluate(() => document.fonts.ready)
       await expect(page.locator('h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth), 'English '+id+' at '+width).toBe(width)
     }

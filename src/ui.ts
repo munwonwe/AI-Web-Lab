@@ -125,7 +125,7 @@ export function views(lang: 0 | 1) {
     <a class="skip" href="#main">${w('본문으로 이동', 'Skip to content')}</a>
     <header class="top"><div class="top-inner">
       <a class="logo" href="${pageUrl('home')}"${id === 'home' ? ' aria-current="page"' : ''}>${logo()}</a>
-      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation">${w('탐색 메뉴', 'Navigation menu')} <span aria-hidden="true">☰</span></button>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation">${w('탐색 메뉴', 'Menu')} <span aria-hidden="true">☰</span></button>
       <nav id="navigation" aria-label="${w('주요 메뉴', 'Main navigation')}">${navigation.map(page => `<a href="${pageUrl(page)}"${id === page ? ' aria-current="page"' : ''}${page === 'reservation' ? ' class="nav-book"' : ''}>${t(pages[page].label)}</a>`).join('')}</nav>
       <div class="header-actions"><div class="languages" aria-label="${w('언어', 'Language')}">${controls('lang', ['KR', 'EN'], lang)}</div>
       </div>

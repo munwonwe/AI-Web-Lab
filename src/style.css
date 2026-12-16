@@ -602,3 +602,12 @@ dialog.food-zoom #dialog-content figure img{max-height:calc(100dvh - 205px);heig
 /* Flexible children must not inherit the intrinsic width of long English select options. */
 .feature > *, .utility > *, .field-row > select{min-width:0;max-width:100%}
 .field-row > select{width:0}
+/* Keep navigation and editorial sections inside very narrow viewports even
+   while local fonts are still being loaded or a system fallback is used. */
+@media(max-width:410px){
+  .top-inner{gap:6px}
+  .nav-toggle{min-width:0;flex-shrink:1;white-space:normal;overflow-wrap:anywhere;padding-inline:8px}
+  .header-actions{flex-shrink:0}
+  .home-values,.home-menu-dishes,.feature,.feature.reverse{grid-template-columns:minmax(0,1fr)}
+  main h1,main h2,main h3{overflow-wrap:anywhere}
+}
