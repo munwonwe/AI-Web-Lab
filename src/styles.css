@@ -118,14 +118,6 @@ p{line-height:1.8}
 .page-title h1{font-size:clamp(2rem,5vw,4.2rem);letter-spacing:-.06em;line-height:1.15;font-weight:660}
 .page-title p{margin-top:14px}
 .content{padding-block:clamp(32px,5vw,68px);min-height:230px}
-.org{background:#eef8fd}
-.org-hub{width:max-content;max-width:100%;margin:30px auto 27px;border-radius:50%;border:1px solid #a3c8ea;padding:24px;color:#1c56a7;background:white;font-size:.8rem;font-weight:850;letter-spacing:.1em}
-.org-nodes{display:grid;grid-template-columns:repeat(5,1fr);position:relative;gap:10px}
-.org-nodes::before{content:"";position:absolute;height:1px;background:#a3c8ea;top:-10px;inset-inline:10%}
-.org-nodes button{position:relative;border:1px solid #bfd8ec;background:white;padding:12px 5px;color:var(--blue);font-weight:720;border-radius:5px}
-.org-nodes button::before{content:"";position:absolute;width:1px;height:10px;background:#a3c8ea;top:-11px;left:50%}
-.org-nodes button.selected{background:var(--blue);color:white}
-.org-detail{padding:24px 0;text-align:center}
 .filters,.actions,.segments{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
 .filters{margin:0 0 20px}
 .filters label{display:flex;align-items:center;gap:4px;min-width:0;max-width:100%}
@@ -264,9 +256,6 @@ dialog::backdrop{background:#173a57a9}
  .gallery-grid .photo,.gallery-grid button:nth-child(3n+2) .photo{aspect-ratio:1.13}
  .calendar-cell{padding:3px;min-height:64px;font-size:.66rem}
  .calendar-cell a{padding:2px;font-size:.62rem}
- .org-nodes{display:flex;flex-wrap:wrap;justify-content:center}
- .org-nodes button{padding-inline:10px}
- .org-nodes::before,.org-nodes button::before{display:none}
  .list-row{gap:6px;flex-wrap:wrap}
  .list-row strong{min-width:135px}
  .admin-nav{display:flex;flex-wrap:wrap}

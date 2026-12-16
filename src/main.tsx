@@ -33,7 +33,7 @@ function App() {
   const update:ScreenProps['update'] = (fn,note) => {setStore(fn);if(note)setMessage(note)}
   const chooseRole = (r:Role) => {sessionStorage.setItem('frontier-role',r);setRole(r);setMessage('데모 권한을 변경했습니다.')}
   const shared = {store,role,update}
-  const screens = {about:<About {...shared}/>,notice:<NoticePage {...shared}/>,schedule:<Schedule {...shared}/>,archive:<Archive {...shared}/>,gallery:<Gallery {...shared}/>,rules:<Rules {...shared}/>,members:<Members {...shared} chooseRole={chooseRole}/>,board:<Board {...shared}/>,finance:<Finance {...shared}/>,admin:<Admin {...shared}/>,home:<Home store={store}/>}
+  const screens = {about:<About/>,notice:<NoticePage {...shared}/>,schedule:<Schedule {...shared}/>,archive:<Archive {...shared}/>,gallery:<Gallery {...shared}/>,rules:<Rules {...shared}/>,members:<Members {...shared} chooseRole={chooseRole}/>,board:<Board {...shared}/>,finance:<Finance {...shared}/>,admin:<Admin {...shared}/>,home:<Home store={store}/>}
   const navigation = publicNav.map(p=><a key={p} className={page===p?'active':''} aria-current={page===p?'page':undefined} href={href(p)}>{p.toUpperCase()}</a>)
   return <>
     {intro && <div className="intro"><div className="intro-sun"/><div className="intro-sea"/><div className="intro-brand"><Brand vertical/><p>BEYOND THE ORDINARY, TOGETHER.</p></div><button className="plain" onClick={endIntro}>인트로 건너뛰기</button></div>}

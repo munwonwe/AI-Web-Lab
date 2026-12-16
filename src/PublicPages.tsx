@@ -1,17 +1,17 @@
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, MapPin, Search, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { categories, changeApplication, href, money, monthDate, orgNames } from './data'
+import { categories, changeApplication, href, money, monthDate } from './data'
 import type { ScreenProps } from './main'
+import { CommunityLeadership } from './CommunityLeadership'
 import { Empty, LinkButton, Modal, PageTitle, Photo, TripTile } from './ui'
 
 const query = new URLSearchParams(location.search)
 const detail = (page:string,id:string) => href(page)+'?id='+encodeURIComponent(id)
 
-export function About({store}:ScreenProps) {
-  const [node,setNode] = useState(0)
+export function About() {
   return <><PageTitle en="ABOUT FRONTIER" title="함께 발견하는 새로운 일상">여행, 문화, 체험으로 서로를 알아가는 커뮤니티.</PageTitle>
     <div className="wrap content editorial"><Photo image="table.webp" alt="테라스에서 식사하는 친구들을 표현한 생성 이미지"/><div><span className="eyebrow">OUR PURPOSE</span><h2>한 걸음 밖으로,<br/>한 걸음 더 가까이.</h2><p>FRONTIER는 낯선 풍경을 만나고 새로운 관계를 쌓는 활동형 커뮤니티입니다. 도시 산책부터 야외 모험까지 각자의 호기심을 나누고, 서로의 속도를 존중하며 함께 경험합니다.</p><LinkButton page="schedule">활동 일정</LinkButton></div></div>
-    <section className="org"><div className="wrap content"><span className="eyebrow">OUR COMMUNITY</span><h2>FRONTIER를 만드는 사람들</h2><p className="demo-note">예시 운영 구조</p><div className="org-hub">FRONTIER COMMUNITY</div><div className="org-nodes">{orgNames.map((name,i)=><button key={name} className={node===i?'selected':''} aria-pressed={node===i} onClick={()=>setNode(i)}>{name}</button>)}</div><div className="org-detail" aria-live="polite"><strong>{orgNames[node]}</strong><p>{store.org[node]}</p></div></div></section>
+    <CommunityLeadership />
   </>
 }
 export function NoticePage({store}:ScreenProps) {
