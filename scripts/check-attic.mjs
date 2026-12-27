@@ -41,9 +41,18 @@ try {
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
-  const widget = page.waitForResponse(response => response.url().startsWith(turnstile));
-  await page.goto(new URL('My-Universe-Picture/#/chat', site).href);
-  assert.ok((await widget).ok(), 'Turnstile script request failed');
+  const [script] = await Promise.all([
+    page.waitForResponse(response => {
+      let request = response.request();
+      while (request.redirectedFrom()) request = request.redirectedFrom();
+      const status = response.status();
+      return request.url().startsWith(turnstile)
+        && (status < 300 || status === 304 || status >= 400);
+    }),
+    page.goto(new URL('My-Universe-Picture/#/chat', site).href),
+  ]);
+  assert.ok(script.ok() || script.status() === 304,
+    `Turnstile script returned HTTP ${script.status()}`);
   await expect(page.locator('iframe[src^="https://challenges.cloudflare.com/"]')).toBeVisible({
     timeout: 15000,
   });
@@ -52,7 +61,12 @@ try {
     try {
       await expect(page.getByText('보안 인증 완료', { exact: true })).toBeVisible({ timeout: 20000 });
     } catch {
-      throw new Error('The real browser challenge did not complete. A Worker answer was unverified.');
+      const code = await page.locator('.chat-verification [role=alert] code').textContent({
+        timeout: 1000,
+      }).catch(() => null);
+      throw new Error(code
+        ? `The real browser challenge returned ${code}. A Worker answer was unverified.`
+        : 'The real browser challenge did not complete. A Worker answer was unverified.');
     }
     const question = page.getByPlaceholder('질문을 입력하세요.');
     await question.fill('안녕하세요. 이 다락방을 한 문장으로 소개해 주세요.');
