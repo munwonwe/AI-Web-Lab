@@ -44,9 +44,7 @@ npm test
 
 ## GitHub Pages
 
-1. GitHub 저장소에서 **Settings → Pages → Build and deployment → Source → GitHub Actions**를 선택합니다.
-2. 배포할 변경을 `main`에 반영합니다. `main`에 반영한 뒤 **Actions → GitHub Pages → Run workflow**로 수동 재실행할 수도 있습니다.
-3. 워크플로가 완료되면 Actions의 배포 URL을 확인합니다. 상대 Vite base 및 해시 라우팅으로 저장소 하위 경로에서도 정적 리소스와 직접 링크가 작동합니다.
+AI-Web-Lab에서 변경을 병합하면 **AI-Web-Lab Pages**가 [EnglishTown 운영 경로](https://munwonwe.github.io/AI-Web-Lab/EnglishTown/)에 배포합니다. 기존 해시 라우팅으로 장소와 미션에 직접 접속할 수 있습니다. [공통 배포 절차](../../docs/PAGES-OPERATIONS.md)
 
 ## 이미지와 현재 범위
 

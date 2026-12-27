@@ -55,10 +55,7 @@
 
 이 저장소는 빌드 없이 정적으로 실행됩니다. GitHub Pages는 기존 프로젝트 하위 경로와 해시 링크를 사용합니다.
 
-1. GitHub의 `munwonwe/business-toolbox` 저장소에서 `main` 브랜치를 사용합니다. 기존 파일이 있다면 먼저 변경 내용을 확인합니다.
-2. ZIP을 풉니다. 압축 안의 `index.html`, `dist/`, `tests/`, `README.md`, 숨김 파일 `.nojekyll`이 저장소 최상위에 오도록 배치하고 커밋합니다.
-3. 저장소의 **Settings → Pages → Build and deployment**에서 **Deploy from a branch**, **main**, **/ (root)**를 선택하고 저장합니다. `.nojekyll`로 Jekyll 변환을 건너뜁니다.
-4. **Actions** 또는 **Settings → Pages**에서 배포 완료를 확인한 뒤 [배포 예정 주소](https://munwonwe.github.io/business-toolbox/)를 엽니다. 내부 메뉴 링크에는 `#break` 같은 해시가 붙습니다.
+이 앱은 AI-Web-Lab에서 함께 배포합니다. `index.html`과 `dist/`는 별도 빌드 없이 아티팩트에 포함됩니다. PR 병합 후 **AI-Web-Lab Pages** 실행을 확인하고 [운영 주소](https://munwonwe.github.io/AI-Web-Lab/business-toolbox/)를 엽니다. 내부 메뉴 링크에는 `#break` 같은 해시가 붙습니다. [공통 배포 절차](../../docs/PAGES-OPERATIONS.md)
 
 [GitHub Pages 게시 소스 공식 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [정적 사이트와 .nojekyll 공식 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 

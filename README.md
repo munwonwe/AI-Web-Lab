@@ -2,6 +2,8 @@
 
 AI 기반 웹 개발 및 실험 연구소입니다. 홈페이지의 **테스트용 웹앱** 메뉴에서 다섯 웹 프로젝트를 찾을 수 있습니다.
 
+개발을 시작하려면 `git clone https://github.com/munwonwe/AI-Web-Lab.git`으로 통합 저장소를 받습니다. VS Code에서는 AI-Web-Lab 폴더를 열고 앱별 명령은 해당 `web-apps/` 하위 디렉터리에서 실행합니다. My-Universe-Picture의 기존 VS Code 실행 프로필을 사용하려면 그 앱 폴더를 별도 창에서 엽니다. GitHub Desktop에서는 **File → Clone repository → URL**에서 통합 저장소 주소를 사용합니다.
+
 ## 프로젝트별 개발
 
 Node.js 24.22.3, npm, Python 3를 사용합니다. 각 앱은 아래 디렉터리에서 명령을 실행합니다. 브라우저 테스트에 처음 사용하는 환경에서는 각 앱에서 `npx playwright install chromium`을 실행합니다. 시스템 Chromium을 사용할 때는 표의 환경 변수에 실행 파일 경로를 지정합니다.

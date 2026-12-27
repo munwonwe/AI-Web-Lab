@@ -4,7 +4,7 @@ My-Universe의 미니룸을 GitHub Pages에서 운영하는 독립 정적 버전
 
 ## PowerShell / VS Code
 
-Node.js 24.22.3과 npm 11.19.1 기준입니다. 승인된 소스가 원격에 올라간 뒤 GitHub Desktop에서는 **File → Clone repository → URL**에 `https://github.com/munwonwe/My-Universe-Picture.git`을 입력합니다. 기존 My-Universe와 다른 로컬 폴더로 복제하세요. 테스트 전에 Chromium을 설치합니다.
+Node.js 24.22.3과 npm 11.19.1 기준입니다. GitHub Desktop에서 `https://github.com/munwonwe/AI-Web-Lab.git`을 복제한 뒤 VS Code로 `web-apps/My-Universe-Picture/`를 엽니다. 테스트 전에 Chromium을 설치합니다.
 
 ```powershell
 npm.cmd ci
@@ -25,6 +25,6 @@ npm.cmd run preview
 - [GitHub Pages 배포](docs/DEPLOYMENT_GUIDE.md) · [원본 대응](docs/SOURCE_MAPPING.md) · [기능 비교](docs/FEATURE_MATRIX.md) · [테스트](docs/TEST_REPORT.md)
 - [자산과 라이선스](design/ASSET_LICENSES.md) · [학습 가이드](docs/LEARNING_GUIDE.md)
 
-예상 공개 주소는 `https://munwonwe.github.io/My-Universe-Picture/`입니다. 최초 공개는 콘텐츠와 파일 검토 및 승인 이후 진행합니다.
+운영 주소는 [비 오는 다락방](https://munwonwe.github.io/AI-Web-Lab/My-Universe-Picture/)입니다.
 
 [Attic AI 설정과 로컬·운영 검증 방법](docs/ATTIC_AI.md)
