@@ -292,7 +292,7 @@ export default function Chat() {
           ) : (
             <p className="muted chat-hint">
               질문 전송은{" "}
-              <a href="https://munwonwe.github.io/My-Universe-Picture/#/chat">
+              <a href={`${allowedOrigin}/AI-Web-Lab/My-Universe-Picture/#/chat`}>
                 운영 사이트
               </a>
               에서만 가능합니다. 이 주소는 서버의 허용 출처에 포함되지 않습니다.

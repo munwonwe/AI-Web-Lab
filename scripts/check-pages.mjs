@@ -8,11 +8,12 @@ assert(site?.endsWith('/AI-Web-Lab/'), 'Pass the AI-Web-Lab URL with its trailin
 const url = (path, root = site) => new URL(path, root).href;
 const assets = new Set(['script', 'stylesheet', 'font', 'image']);
 const viewports = [{ width: 1440, height: 960 }, { width: 390, height: 844 }];
-const live = process.env.PAGES_ORIGINAL_ORIGIN;
+const prefix = new URL(site);
+const originalOrigin = process.env.PAGES_ORIGINAL_ORIGIN;
 
 function report(message, level = 'notice') {
   console.log(message);
-  if (live && process.env.GITHUB_ACTIONS) {
+  if (process.env.GITHUB_ACTIONS) {
     const headline = message.split('\n', 1)[0].replaceAll('%', '%25');
     console.log(`::${level}::${headline}`);
   }
@@ -94,11 +95,28 @@ async function preferences(page, from) {
 }
 
 const browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE });
+
+async function independentPage(options, problems) {
+  const page = await browser.newPage({
+    ...options,
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block',
+  });
+  await page.context().route(/^https?:\/\//, route => {
+    const target = new URL(route.request().url());
+    if (target.origin === prefix.origin && target.pathname.startsWith(prefix.pathname)) {
+      return route.continue();
+    }
+    problems.add(`Blocked request outside the integrated site: ${target.href}`);
+    return route.abort('blockedbyclient');
+  });
+  return page;
+}
+
 try {
   for (const viewport of viewports) {
-    const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
     const problems = new Set();
-    const prefix = new URL(site);
+    const page = await independentPage({ viewport }, problems);
     page.on('pageerror', error => problems.add(error.message));
     page.on('console', entry => {
       if (entry.type() === 'error') problems.add(entry.text());
@@ -151,6 +169,11 @@ try {
           'href', 'https://munwonwe.github.io/AI-Web-Lab/hwaro-samjung/reservation/',
         );
       }
+      if (folder === 'Frontier') {
+        await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+          'content', 'https://munwonwe.github.io/AI-Web-Lab/Frontier/images/share.webp',
+        );
+      }
       await page.reload();
       await expect(page.locator('h1').first()).toBeVisible();
       console.log(`PASS ${viewport.width}px ${app} (${routes.length + 1} routes, including reload)`);
@@ -161,13 +184,15 @@ try {
     report(`PASS portal and ${apps.length} app entry points, deep links and reload at ${viewport.width}px`);
   }
 
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const problems = new Set();
+  const page = await independentPage({}, problems);
   await preferences(page, site);
+  assert.deepEqual([...problems], []);
   await page.close();
   report('PASS storage isolation and reload with synthetic preferences');
 
-  if (live) {
-    const original = new URL('/', live).href;
+  if (originalOrigin) {
+    const original = new URL('/', originalOrigin).href;
     for (const viewport of viewports) {
       const comparison = await browser.newPage({ viewport, reducedMotion: 'reduce' });
       for (const { folder } of apps) {

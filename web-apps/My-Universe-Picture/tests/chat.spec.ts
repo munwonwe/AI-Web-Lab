@@ -106,6 +106,9 @@ test("chat at localhost is a responsive preview without production requests", as
   await expect(page.getByText("4 / 1000자")).toBeVisible();
   await expect(page.getByRole("button", { name: "전송" })).toBeDisabled();
   await expect(page.getByText(/질문 전송은/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "운영 사이트" })).toHaveAttribute(
+    "href", origin + "/AI-Web-Lab/My-Universe-Picture/#/chat",
+  );
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );

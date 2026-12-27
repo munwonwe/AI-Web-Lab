@@ -11,6 +11,10 @@ on:
         description: Send one sample question after a real Turnstile verification
         type: boolean
         default: false
+      compare_original_sites:
+        description: Compare the integrated site with the historical project pages
+        type: boolean
+        default: false
       expected_revision:
         description: Deployed commit to check when running chat verification from a review branch
         type: string
@@ -22,7 +26,7 @@ permissions:
 jobs:
   project-tests:
     name: ${{ matrix.app }} tests
-    if: ${{ !inputs.verify_chat_answer }}
+    if: ${{ !inputs.verify_chat_answer && !inputs.compare_original_sites }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -43,7 +47,7 @@ jobs:
 
   build:
     name: Build and check integrated site
-    if: ${{ !inputs.verify_chat_answer }}
+    if: ${{ !inputs.verify_chat_answer && !inputs.compare_original_sites }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -112,7 +116,7 @@ jobs:
   live:
     name: Check public Pages
     needs: deploy
-    if: ${{ !cancelled() && (needs.deploy.result == 'success' || inputs.verify_chat_answer) }}
+    if: ${{ !cancelled() && (needs.deploy.result == 'success' || inputs.verify_chat_answer || inputs.compare_original_sites) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -137,12 +141,13 @@ jobs:
             sleep 5
           done
           exit 1
-      - name: Verify public routes and compare with the original sites
-        if: ${{ !inputs.verify_chat_answer }}
+      - name: Verify public routes
+        if: ${{ !inputs.verify_chat_answer || inputs.compare_original_sites }}
         env:
-          PAGES_ORIGINAL_ORIGIN: ${{ needs.deploy.outputs.page_url }}
-        run: node scripts/check-pages.mjs "${PAGE_URL%/}/" "$GITHUB_SHA"
+          PAGES_ORIGINAL_ORIGIN: ${{ inputs.compare_original_sites && env.PAGE_URL || '' }}
+        run: node scripts/check-pages.mjs "${PAGE_URL%/}/" "$EXPECTED_REVISION"
       - name: Check real Attic AI integration
+        if: ${{ !inputs.compare_original_sites || inputs.verify_chat_answer }}
         env:
           VERIFY_CHAT_ANSWER: ${{ inputs.verify_chat_answer }}
         run: |

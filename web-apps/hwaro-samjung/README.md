@@ -36,9 +36,9 @@ npm run test:browser
 
 ## 배포
 
-GitHub Pages 원본은 GitHub Actions입니다. **Build and deploy Hwaro Samjung**은 PR에서 검사·빌드·브라우저 테스트를 수행합니다. `main`에 푸시하거나 변경사항을 병합하면 같은 검증을 통과한 뒤 `dist/`를 자동 배포합니다. 배포 후 공개 URL에서 7개 페이지, 메뉴 및 예약 흐름을 검사합니다. `main`에서 수동 실행도 가능합니다. 배포 경로는 `https://munwonwe.github.io/hwaro-samjung/`입니다. 가상 브랜드의 검색 노출을 막는 `noindex` 설정을 유지합니다.
+AI-Web-Lab에서 병합하면 **AI-Web-Lab Pages**가 검증을 통과한 빌드를 [화로삼중 운영 경로](https://munwonwe.github.io/AI-Web-Lab/hwaro-samjung/)에 배포합니다. 가상 브랜드의 검색 노출을 막는 `noindex` 설정을 유지합니다. [공통 배포 절차](../../docs/PAGES-OPERATIONS.md)
 
-공개 배포본을 직접 검증하려면 `HWARO_TEST_ORIGIN=https://munwonwe.github.io npx playwright test`를 실행합니다.
+공개 배포본을 직접 검증하려면 `HWARO_SITE_BASE=/AI-Web-Lab/hwaro-samjung/ HWARO_TEST_ORIGIN=https://munwonwe.github.io npx playwright test`를 실행합니다.
 
 ## 문서
 
