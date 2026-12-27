@@ -10,13 +10,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/munwonwe/EnglishTown.git"
+    "url": "git+https://github.com/munwonwe/AI-Web-Lab.git",
+    "directory": "web-apps/EnglishTown"
   },
   "type": "module",
   "bugs": {
-    "url": "https://github.com/munwonwe/EnglishTown/issues"
+    "url": "https://github.com/munwonwe/AI-Web-Lab/issues"
   },
-  "homepage": "https://github.com/munwonwe/EnglishTown#readme",
+  "homepage": "https://munwonwe.github.io/AI-Web-Lab/EnglishTown/",
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

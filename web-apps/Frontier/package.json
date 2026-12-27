@@ -17,13 +17,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/munwonwe/Frontier.git"
+    "url": "git+https://github.com/munwonwe/AI-Web-Lab.git",
+    "directory": "web-apps/Frontier"
   },
   "type": "module",
   "bugs": {
-    "url": "https://github.com/munwonwe/Frontier/issues"
+    "url": "https://github.com/munwonwe/AI-Web-Lab/issues"
   },
-  "homepage": "https://github.com/munwonwe/Frontier#readme",
+  "homepage": "https://munwonwe.github.io/AI-Web-Lab/Frontier/",
   "dependencies": {
     "@fontsource-variable/noto-sans-kr": "^5.3.2",
     "@fontsource/instrument-serif": "^5.3.1",

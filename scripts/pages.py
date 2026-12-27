@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 from shutil import copy2, copytree
 import subprocess
 from tempfile import TemporaryDirectory
@@ -11,8 +12,16 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_PATH = "/AI-Web-Lab/"
-PAGES_ORIGIN = "https://munwonwe.github.io"
+STATIC_APP = "business-toolbox"
 VITE_APPS = ("hwaro-samjung", "Frontier", "EnglishTown", "My-Universe-Picture")
+FORMER_PROJECTS = "|".join(map(re.escape, (STATIC_APP, *VITE_APPS)))
+FORMER_DESTINATION = re.compile(
+    rf"//(?:munwonwe\.github\.io/|(?:github\.com|codeload\.github\.com|"
+    rf"raw\.githubusercontent\.com)/munwonwe/|api\.github\.com/repos/munwonwe/)"
+    rf"(?:{FORMER_PROJECTS})(?=$|[/?#.'\"\s])",
+    re.IGNORECASE,
+)
+WEB_FILES = {".html", ".css", ".js", ".mjs", ".json", ".svg", ".webmanifest"}
 
 
 def build_pages(output: Path):
@@ -29,17 +38,8 @@ def build_pages(output: Path):
             (site / section).mkdir()
             copy2(ROOT / section / "index.html", site / section)
 
-        listing = site / "web-apps" / "index.html"
-        html = listing.read_text(encoding="utf-8")
-        for name in ("business-toolbox", *VITE_APPS):
-            source_link = f'href="{PAGES_ORIGIN}/{name}/"'
-            if html.count(source_link) != 1:
-                raise ValueError(f"Expected one portal link for {name}")
-            html = html.replace(source_link, f'href="../{name}/"')
-        listing.write_text(html, encoding="utf-8")
-
-        static_app = ROOT / "web-apps" / "business-toolbox"
-        static_output = site / static_app.name
+        static_app = ROOT / "web-apps" / STATIC_APP
+        static_output = site / STATIC_APP
         static_output.mkdir()
         copy2(static_app / "index.html", static_output)
         copytree(static_app / "dist", static_output / "dist")
@@ -67,6 +67,11 @@ def build_pages(output: Path):
                     html.replace('</head>', '<link rel="icon" href="data:,"></head>', 1),
                     encoding="utf-8",
                 )
+
+        for asset in site.rglob("*"):
+            if asset.is_file() and asset.suffix in WEB_FILES:
+                if FORMER_DESTINATION.search(asset.read_text(encoding="utf-8")):
+                    raise ValueError(f"Former project URL in {asset.relative_to(site)}")
 
         revision = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
