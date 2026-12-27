@@ -18,6 +18,7 @@ permissions:
 jobs:
   project-tests:
     name: ${{ matrix.app }} tests
+    if: ${{ !inputs.verify_chat_answer }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -38,6 +39,7 @@ jobs:
 
   build:
     name: Build and check integrated site
+    if: ${{ !inputs.verify_chat_answer }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -106,10 +108,11 @@ jobs:
   live:
     name: Check public Pages
     needs: deploy
+    if: ${{ !cancelled() && (needs.deploy.result == 'success' || (github.ref == 'refs/heads/main' && inputs.verify_chat_answer)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+      PAGE_URL: ${{ needs.deploy.outputs.page_url || 'https://munwonwe.github.io/AI-Web-Lab/' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -129,6 +132,7 @@ jobs:
           done
           exit 1
       - name: Verify public routes and compare with the original sites
+        if: ${{ !inputs.verify_chat_answer }}
         env:
           PAGES_ORIGINAL_ORIGIN: ${{ needs.deploy.outputs.page_url }}
         run: node scripts/check-pages.mjs "${PAGE_URL%/}/" "$GITHUB_SHA"

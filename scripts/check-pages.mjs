@@ -153,11 +153,12 @@ try {
       }
       await page.reload();
       await expect(page.locator('h1').first()).toBeVisible();
-      report(`PASS ${viewport.width}px ${app} (${routes.length + 1} routes, including reload)`);
+      console.log(`PASS ${viewport.width}px ${app} (${routes.length + 1} routes, including reload)`);
       await page.goto(url('web-apps/'));
     }
     assert.deepEqual([...problems], []);
     await page.close();
+    report(`PASS portal and ${apps.length} app entry points, deep links and reload at ${viewport.width}px`);
   }
 
   const page = await browser.newPage({ reducedMotion: 'reduce' });
@@ -175,7 +176,7 @@ try {
           const previousHeading = await comparison.locator('h1').first().innerText();
           await checkDocument(comparison, url(`${folder}/`), viewport.width);
           assert.equal(await comparison.locator('h1').first().innerText(), previousHeading);
-          report(`PASS original entry comparison ${viewport.width}px ${folder}`);
+          console.log(`PASS original entry comparison ${viewport.width}px ${folder}`);
         } catch (error) {
           report(`LIMITED original entry comparison ${viewport.width}px ${folder}: ${error.message}`, 'warning');
         }
