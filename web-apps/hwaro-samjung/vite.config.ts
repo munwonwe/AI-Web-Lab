@@ -10,6 +10,7 @@ const template = resolve(root, 'index.html')
 
 export default defineConfig({
   base: siteBase,
+  define: { __HWARO_SITE_BASE__: JSON.stringify(siteBase) },
   appType: 'mpa',
   build: {
     rollupOptions: {

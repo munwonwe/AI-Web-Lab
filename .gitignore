@@ -1,1 +1,3 @@
 /.portal-preview-*/
+/.pages-build-*/
+/scripts/__pycache__/
