@@ -1,4 +1,8 @@
-export const siteBase = '/hwaro-samjung/'
+declare const __HWARO_SITE_BASE__: string
+
+export const siteBase = typeof __HWARO_SITE_BASE__ === 'string'
+  ? __HWARO_SITE_BASE__
+  : process.env.HWARO_SITE_BASE ?? '/hwaro-samjung/'
 export const siteOrigin = 'https://munwonwe.github.io'
 export const release = '2.0.0'
 

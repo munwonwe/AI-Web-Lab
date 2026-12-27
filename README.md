@@ -18,16 +18,22 @@ Node.js 24.22.3, npm, Python 3를 사용합니다. 각 앱은 아래 디렉터�
 
 ## 포털에서 통합본 열기
 
-저장소 루트에서 각 앱의 빌드를 만든 뒤 포털 미리보기를 실행합니다.
+저장소 루트에서 앱별 의존성을 설치한 뒤 포털 미리보기를 실행합니다.
 
 ```bash
 for app in hwaro-samjung Frontier EnglishTown My-Universe-Picture; do
-  (cd "web-apps/$app" && npm ci && npm run build) || exit 1
+  npm --prefix "web-apps/$app" ci || exit 1
 done
 python3 scripts/preview-portal.py
 ```
 
-브라우저에서 `http://127.0.0.1:3000/`을 열고 **테스트용 웹앱**에서 앱을 선택합니다. 포트가 사용 중이면 `--port`로 지정합니다. 미리보기는 각 앱의 기존 URL 경로에서 빌드 결과를 제공합니다. 새로 빌드한 결과를 보려면 미리보기를 다시 실행합니다. 일반 정적 포털의 링크는 각 프로젝트의 기존 GitHub Pages 주소를 가리킵니다.
+브라우저에서 `http://127.0.0.1:3000/AI-Web-Lab/`을 열고 **테스트용 웹앱**에서 앱을 선택합니다. 포트가 사용 중이면 `--port`로 지정합니다. 미리보기는 공개 사이트와 동일한 하위 경로로 각 앱의 빌드를 제공합니다. 소스 변경 후 미리보기를 다시 실행하면 새 결과를 볼 수 있습니다.
+
+## GitHub Pages
+
+공개 포털은 [munwonwe.github.io/AI-Web-Lab/](https://munwonwe.github.io/AI-Web-Lab/)입니다. 이 저장소의 **Settings → Pages → Build and deployment → Source**는 **GitHub Actions**를 사용합니다. `main`의 [AI-Web-Lab Pages 워크플로](.github/workflows/pages.yml)가 앱별 테스트와 통합 경로 검사를 통과한 산출물을 배포합니다. 배포 후 공개 URL을 데스크톱과 모바일 폭에서 다시 검사합니다.
+
+스토리지 호환성, 기존 저장소 운영 계획과 복구 절차는 [Pages 운영 안내](docs/PAGES-OPERATIONS.md)에 있습니다.
 
 ## 변경 관리
 
