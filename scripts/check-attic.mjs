@@ -41,6 +41,13 @@ try {
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
+  const challengeStatuses = new Set();
+  page.on('response', response => {
+    if (new URL(response.url()).hostname === 'challenges.cloudflare.com'
+        && response.request().resourceType() === 'document') {
+      challengeStatuses.add(response.status());
+    }
+  });
   const [script] = await Promise.all([
     page.waitForResponse(response => {
       let request = response.request();
@@ -53,15 +60,32 @@ try {
   ]);
   assert.ok(script.ok() || script.status() === 304,
     `Turnstile script returned HTTP ${script.status()}`);
-  await expect(page.locator('iframe[src^="https://challenges.cloudflare.com/"]')).toBeVisible({
-    timeout: 15000,
-  });
-  report('PASS live Turnstile script and widget');
+  report(`PASS live Turnstile script HTTP ${script.status()}`);
+  const verification = page.locator('.chat-verification');
+  await expect(verification).toBeVisible();
+  const alert = verification.getByRole('alert');
+  const ready = verification.getByText('보안 인증 완료', { exact: true });
+  const hasChallengeFrame = () => page.frames().some(frame =>
+    frame.url().startsWith('https://challenges.cloudflare.com/'),
+  );
+  try {
+    await expect.poll(async () =>
+      hasChallengeFrame() || await ready.isVisible() || await alert.isVisible(),
+    { timeout: 15000 }).toBe(true);
+  } catch {
+    const statuses = [...challengeStatuses].join(', ') || 'none';
+    const state = (await verification.innerText()).trim() || 'waiting';
+    throw new Error(`Turnstile widget not observed; page state: ${state}; challenge HTTP: ${statuses}`);
+  }
+  if (await alert.isVisible()) {
+    throw new Error(`Turnstile widget reported: ${(await alert.innerText()).replace(/\s+/g, ' ')}`);
+  }
+  report('PASS live Turnstile widget initialized');
   if (mode === '--answer') {
     try {
-      await expect(page.getByText('보안 인증 완료', { exact: true })).toBeVisible({ timeout: 20000 });
+      await expect(ready).toBeVisible({ timeout: 20000 });
     } catch {
-      const code = await page.locator('.chat-verification [role=alert] code').textContent({
+      const code = await alert.locator('code').textContent({
         timeout: 1000,
       }).catch(() => null);
       throw new Error(code
