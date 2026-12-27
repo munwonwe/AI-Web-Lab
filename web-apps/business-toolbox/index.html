@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F5F8F6">
+  <meta name="description" content="우리 가게의 숫자를 이해하는 가장 쉬운 방법. 손익분기점, 매출, 원가와 현금흐름을 브라우저에서 계산하세요.">
+  <title>사장님 계산기 · Business Toolbox</title>
+  <link rel="icon" href="./dist/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./dist/style.css">
+  <link rel="stylesheet" href="./dist/max.css">
+  <link rel="stylesheet" href="./dist/brand-intro.css">
+  <link rel="stylesheet" href="./dist/premium.css">
+</head>
+<body>
+  <dialog id="brand-intro" aria-labelledby="brand-intro-title">
+    <div class="brand-intro-content">
+      <img src="./dist/chef-pig.svg" width="400" height="436" fetchpriority="high" alt="">
+      <p id="brand-intro-title" lang="en">Temporary Pig Manage</p>
+      <ul class="brand-intro-names" role="list">
+        <li>문원위 <span>CIO</span></li><li>송인섭 <span>CTO</span></li><li>안재호 <span>CCO</span></li>
+      </ul>
+    </div>
+    <button class="intro-skip" type="button">건너뛰기</button>
+  </dialog>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <div id="app">
+    <aside id="sidebar" aria-label="주 메뉴"></aside>
+    <button id="veil" class="veil" aria-label="메뉴 닫기" tabindex="-1"></button>
+    <div class="shell">
+      <header id="top"></header>
+      <main id="main" tabindex="-1"><div id="page"></div><div id="report"></div></main>
+      <footer><span>Business Toolbox <b>v3.1</b></span><span>브라우저에서 계산하고 저장합니다.</span></footer>
+    </div>
+    <nav id="mobile-nav" aria-label="모바일 빠른 메뉴"></nav>
+    <button type="button" id="mobile-result" data-action="show-result" hidden></button>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <input type="file" id="max-file" hidden>
+  <div id="toast" role="status"></div>
+  <script type="module" src="./dist/app.mjs"></script>
+</body>
+</html>
