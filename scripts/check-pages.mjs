@@ -8,6 +8,16 @@ assert(site?.endsWith('/AI-Web-Lab/'), 'Pass the AI-Web-Lab URL with its trailin
 const url = (path, root = site) => new URL(path, root).href;
 const assets = new Set(['script', 'stylesheet', 'font', 'image']);
 const viewports = [{ width: 1440, height: 960 }, { width: 390, height: 844 }];
+const live = process.env.PAGES_ORIGINAL_ORIGIN;
+
+function report(message, level = 'notice') {
+  console.log(message);
+  if (live && process.env.GITHUB_ACTIONS) {
+    const headline = message.split('\n', 1)[0].replaceAll('%', '%25');
+    console.log(`::${level}::${headline}`);
+  }
+}
+
 const apps = [
   { folder: 'business-toolbox', label: '사장님 계산기', routes: [
     '#home', '#sales', '#records', '#tasks', '#break', '#goal', '#monthly', '#cashflow',
@@ -143,7 +153,7 @@ try {
       }
       await page.reload();
       await expect(page.locator('h1').first()).toBeVisible();
-      console.log(`PASS ${viewport.width}px ${app} (${routes.length + 1} routes, including reload)`);
+      report(`PASS ${viewport.width}px ${app} (${routes.length + 1} routes, including reload)`);
       await page.goto(url('web-apps/'));
     }
     assert.deepEqual([...problems], []);
@@ -153,10 +163,10 @@ try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   await preferences(page, site);
   await page.close();
-  console.log('PASS storage isolation and reload with synthetic preferences');
+  report('PASS storage isolation and reload with synthetic preferences');
 
-  if (process.env.PAGES_ORIGINAL_ORIGIN) {
-    const original = new URL('/', process.env.PAGES_ORIGINAL_ORIGIN).href;
+  if (live) {
+    const original = new URL('/', live).href;
     for (const viewport of viewports) {
       const comparison = await browser.newPage({ viewport, reducedMotion: 'reduce' });
       for (const { folder } of apps) {
@@ -165,9 +175,9 @@ try {
           const previousHeading = await comparison.locator('h1').first().innerText();
           await checkDocument(comparison, url(`${folder}/`), viewport.width);
           assert.equal(await comparison.locator('h1').first().innerText(), previousHeading);
-          console.log(`PASS original entry comparison ${viewport.width}px ${folder}`);
+          report(`PASS original entry comparison ${viewport.width}px ${folder}`);
         } catch (error) {
-          console.log(`LIMITED original entry comparison ${viewport.width}px ${folder}: ${error.message}`);
+          report(`LIMITED original entry comparison ${viewport.width}px ${folder}: ${error.message}`, 'warning');
         }
       }
       await comparison.close();
@@ -175,9 +185,9 @@ try {
     const migration = await browser.newPage({ reducedMotion: 'reduce' });
     try {
       await preferences(migration, original);
-      console.log('PASS original → integrated browser state for five projects');
+      report('PASS original → integrated browser state for five projects');
     } catch (error) {
-      console.log(`LIMITED original → integrated browser state: ${error.message}`);
+      report(`LIMITED original → integrated browser state: ${error.message}`, 'warning');
     } finally {
       await migration.close();
     }

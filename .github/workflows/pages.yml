@@ -40,6 +40,11 @@ jobs:
     name: Build and check integrated site
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages_source: ${{ steps.site.outputs.source }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -61,14 +66,25 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --fail --silent --show-error --retry 5 --retry-connrefused             http://127.0.0.1:3000/AI-Web-Lab/version.json
           node scripts/check-pages.mjs http://127.0.0.1:3000/AI-Web-Lab/ "$GITHUB_SHA"
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Check the Pages source before publishing
+        id: site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          printf 'source=%s\n' "$source" >> "$GITHUB_OUTPUT"
+          if [[ "$source" != workflow ]]; then
+            echo "::warning::Switch Settings → Pages → Source to GitHub Actions, then run this workflow on main."
+          fi
+      - if: steps.site.outputs.source == 'workflow'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/pages/AI-Web-Lab
 
   deploy:
     name: Deploy GitHub Pages
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.pages_source == 'workflow'
     needs: [project-tests, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10

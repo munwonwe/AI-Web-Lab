@@ -4,6 +4,8 @@
 
 통합 빌드는 앱마다 독립된 잠금 파일로 설치합니다. 배포 아티팩트에는 포털 정적 파일, Business Toolbox의 정적 배포본, 네 Vite 앱의 빌드 결과, 배포 커밋을 나타내는 `version.json`이 들어갑니다. 종속성이나 빌드 설정을 확인하려면 [프로젝트별 개발 명령](../README.md#프로젝트별-개발)을 사용합니다.
 
+Pages 소스가 **Deploy from a branch**인 동안 포털은 기존 공개 앱 주소를 사용합니다. 통합 빌드에서만 포털 링크를 신규 경로로 연결합니다. **Settings → Pages → Source**를 **GitHub Actions**로 전환하면 다음 `main` 워크플로 실행부터 통합 아티팩트가 배포됩니다.
+
 ## 브라우저 데이터 및 외부 연동
 
 기존 GitHub Pages와 신규 경로는 모두 `https://munwonwe.github.io` 출처입니다. 같은 브라우저 프로필에서는 경로를 바꿔도 `localStorage`를 이어서 사용합니다. 기존 탭에서 이동하면 해당 탭의 `sessionStorage`도 접근할 수 있습니다. 다른 출처나 별도 브라우저 프로필에 저장한 값은 해당 출처의 앱에서 관리합니다.

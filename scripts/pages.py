@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_PATH = "/AI-Web-Lab/"
+PAGES_ORIGIN = "https://munwonwe.github.io"
 VITE_APPS = ("hwaro-samjung", "Frontier", "EnglishTown", "My-Universe-Picture")
 
 
@@ -27,6 +28,15 @@ def build_pages(output: Path):
         for section in ("archive", "experiments", "prototypes", "web-apps"):
             (site / section).mkdir()
             copy2(ROOT / section / "index.html", site / section)
+
+        listing = site / "web-apps" / "index.html"
+        html = listing.read_text(encoding="utf-8")
+        for name in ("business-toolbox", *VITE_APPS):
+            source_link = f'href="{PAGES_ORIGIN}/{name}/"'
+            if html.count(source_link) != 1:
+                raise ValueError(f"Expected one portal link for {name}")
+            html = html.replace(source_link, f'href="../{name}/"')
+        listing.write_text(html, encoding="utf-8")
 
         static_app = ROOT / "web-apps" / "business-toolbox"
         static_output = site / static_app.name

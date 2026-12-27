@@ -10,6 +10,14 @@ const worker = 'https://attic-ai.munwonwe.workers.dev/chat';
 const turnstile = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
 let failures = 0;
 
+function report(message, level = 'notice') {
+  console.log(message);
+  if (process.env.GITHUB_ACTIONS) {
+    const headline = message.split('\n', 1)[0].replaceAll('%', '%25');
+    console.log(`::${level}::${headline}`);
+  }
+}
+
 try {
   const response = await fetch(worker, {
     method: 'OPTIONS',
@@ -24,9 +32,9 @@ try {
   assert.equal(response.headers.get('access-control-allow-origin'), origin);
   assert.match(response.headers.get('access-control-allow-methods') ?? '', /\bPOST\b/i);
   assert.match(response.headers.get('access-control-allow-headers') ?? '', /\bcontent-type\b/i);
-  console.log('PASS live Worker CORS preflight for the Pages origin');
+  report('PASS live Worker CORS preflight for the Pages origin');
 } catch (error) {
-  console.error(`FAIL live Worker CORS preflight: ${error.message}`);
+  report(`FAIL live Worker CORS preflight: ${error.message}`, 'error');
   failures++;
 }
 
@@ -39,7 +47,7 @@ try {
   await expect(page.locator('iframe[src^="https://challenges.cloudflare.com/"]')).toBeVisible({
     timeout: 15000,
   });
-  console.log('PASS live Turnstile script and widget');
+  report('PASS live Turnstile script and widget');
   if (mode === '--answer') {
     try {
       await expect(page.getByText('보안 인증 완료', { exact: true })).toBeVisible({ timeout: 20000 });
@@ -60,12 +68,12 @@ try {
     await expect(page.locator('.chat-answer-heading')).toBeVisible();
     await expect(question).toHaveValue('');
     await expect(send).toBeDisabled();
-    console.log('PASS live Turnstile token and Worker answer on the integrated site');
+    report('PASS live Turnstile token and Worker answer on the integrated site');
   } else {
-    console.log('UNRUN live question and answer');
+    report('UNRUN live question and answer');
   }
 } catch (error) {
-  console.error(`FAIL live Attic AI: ${error.message}`);
+  report(`FAIL live Attic AI: ${error.message}`, 'error');
   failures++;
 } finally {
   await browser.close();
