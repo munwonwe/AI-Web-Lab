@@ -57,6 +57,7 @@ try {
     assert.ok(response.ok(), `Worker answered with HTTP ${response.status()}`);
     const { answer: text } = await response.json();
     assert.ok(typeof text === 'string' && text.trim(), 'The response did not contain an answer.');
+    await expect(page.locator('.chat-answer-heading')).toBeVisible();
     await expect(question).toHaveValue('');
     await expect(send).toBeDisabled();
     console.log('PASS live Turnstile token and Worker answer on the integrated site');

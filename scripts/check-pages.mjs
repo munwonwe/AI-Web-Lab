@@ -113,8 +113,13 @@ try {
       assert.equal((await build.json()).revision, revision);
     }
 
-    for (const path of ['', 'experiments/', 'prototypes/', 'archive/', 'web-apps/']) {
+    for (const path of ['', 'experiments/', 'prototypes/', 'archive/', '404.html', 'web-apps/']) {
       await checkDocument(page, url(path), viewport.width);
+    }
+    if (prefix.protocol === 'https:') {
+      const missing = await page.request.get(url('missing-ai-web-lab-page/'));
+      assert.equal(missing.status(), 404);
+      assert.match(await missing.text(), /페이지를 찾을 수 없습니다/);
     }
     await page.getByRole('link', { name: /연구소 홈/ }).click();
     await expect(page).toHaveURL(site);
@@ -125,6 +130,8 @@ try {
       const app = url(`${folder}/`);
       await page.getByRole('link', { name: label, exact: true }).click();
       await expect(page).toHaveURL(app);
+      await page.goBack();
+      await expect(page).toHaveURL(url('web-apps/'));
       await checkDocument(page, app, viewport.width);
       for (const route of routes) {
         await checkDocument(page, url(route, app), viewport.width);
@@ -157,7 +164,7 @@ try {
           await checkDocument(comparison, url(`${folder}/`, original), viewport.width);
           const previousHeading = await comparison.locator('h1').first().innerText();
           await checkDocument(comparison, url(`${folder}/`), viewport.width);
-          await expect(comparison.locator('h1').first()).toHaveText(previousHeading);
+          assert.equal(await comparison.locator('h1').first().innerText(), previousHeading);
           console.log(`PASS original entry comparison ${viewport.width}px ${folder}`);
         } catch (error) {
           console.log(`LIMITED original entry comparison ${viewport.width}px ${folder}: ${error.message}`);
