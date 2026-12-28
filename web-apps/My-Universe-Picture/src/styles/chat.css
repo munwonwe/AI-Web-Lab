@@ -19,13 +19,14 @@
 }
 .chat-log {
   max-height: min(52vh, 540px);
-  min-height: 100px;
+  min-height: 170px;
   overflow-y: auto;
   margin-top: 16px;
-  padding: 12px;
+  padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #111724;
+  border-radius: 5px;
+  background: #f9efe1;
+  color: #352b29;
 }
 .chat-empty {
   display: flex;
@@ -38,8 +39,9 @@
   padding: 10px 14px;
   margin-bottom: 10px;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--panel);
+  border-radius: 3px 15px 15px 15px;
+  background: #fffaed;
+  border-color: #d1bda3;
   overflow-wrap: anywhere;
 }
 .chat-message strong {
@@ -48,7 +50,9 @@
 .chat-question {
   margin-left: auto;
   width: fit-content;
-  background: var(--surface);
+  background: #dfd4da;
+  border-color: #beacb9;
+  border-radius: 15px 3px 15px 15px;
 }
 .chat-question p {
   white-space: pre-wrap;

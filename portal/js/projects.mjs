@@ -1,0 +1,52 @@
+export const projects = [
+  { folder:'business-toolbox', name:'Business Toolbox', label:'사장님 계산기', district:'Business Research Center', image:'business.webp', status:'v3.1 · 공개 운영', description:'매출, 손익, 현금흐름을 분석하는 소상공인 경영 도구.', x:21,y:32 },
+  { folder:'hwaro-samjung', name:'Hwaro Samjung', label:'화로삼중', district:'Garden Dining', image:'hwaro.webp', status:'v2.0 · 예약 데모', description:'따뜻한 정원과 숯불 미식이 만나는 프리미엄 다이닝 콘셉트.', x:24,y:70 },
+  { folder:'Frontier', name:'Frontier', label:'FRONTIER', district:'Expedition Base', image:'frontier.webp', status:'v1.0 · 커뮤니티 데모', description:'여행, 문화, 우정과 모험이 이어지는 활동형 커뮤니티.', x:49,y:23 },
+  { folder:'EnglishTown', name:'Evergreen English Village', label:'Evergreen English Village', korean:'에버그린 영어 마을', district:'Learning Village', image:'english.webp', status:'v1.0 · 학습 체험', description:'마을을 여행하며 영어 미션을 수행하고 성장하는 학습 세계.', x:76,y:30 },
+  { folder:'My-Universe-Picture', name:'My Universe Picture', label:'비 오는 다락방', district:'Rainy Attic', image:'attic.webp', status:'v1.0 · 공개 운영', description:'기록과 사진, 감성적인 미니룸과 Attic AI가 함께하는 개인 공간.', x:78,y:73 },
+];
+
+export function initExplorer(container, base, settings, update) {
+  const asset = filename => new URL('portal/assets/' + filename, base).href;
+  const link = folder => new URL(folder + '/', base).href;
+  const card = project => [
+    '<article class="project-card">',
+    '<img class="project-card-image" src="' + asset(project.image) + '" alt="" loading="lazy" decoding="async">',
+    '<span class="project-tag">' + project.status + '</span>',
+    '<div class="project-card-content"><p class="district">' + project.district + '</p>',
+    '<h3>' + project.name + '</h3><p class="korean">' + (project.korean || project.label) + '</p>',
+    '<p class="description">' + project.description + '</p>',
+    '<a class="project-enter" href="' + link(project.folder) + '" aria-label="' + project.label + '">세계 입장 <span aria-hidden="true">↗</span></a></div></article>'
+  ].join('');
+  container.innerHTML = '<div class="explorer-toolbar"><p>5개의 공개 프로젝트</p><div class="mode-switch" role="group" aria-label="탐험 보기"><button type="button" data-mode="list">▤ 목록 보기</button><button type="button" data-mode="map">◈ 도시 탐험</button></div></div><div class="project-grid" data-list>' + projects.map(card).join('') + '</div><div data-map hidden><div class="map-layout"><div class="city-map"><img data-city-art alt="운하와 공원으로 연결된 다섯 미래 도시 구역">' + projects.map((p,i) => '<button class="map-pin" type="button" data-district="' + i + '" style="--x:' + p.x + '%;--y:' + p.y + '%" aria-label="' + p.district + ' 선택" aria-pressed="false">' + (i+1) + '</button>').join('') + '</div><aside class="map-detail" aria-live="polite"></aside></div><div class="map-districts" role="group" aria-label="도시 구역">' + projects.map((p,i) => '<button type="button" data-district="' + i + '" aria-pressed="false">' + p.district + '</button>').join('') + '</div></div>';
+  const list = container.querySelector('[data-list]');
+  const map = container.querySelector('[data-map]');
+  const cityArt = container.querySelector('[data-city-art]');
+  const detail = container.querySelector('.map-detail');
+  let selected = 0;
+  function selectDistrict(index) {
+    selected = index;
+    const project = projects[index];
+    for (const button of container.querySelectorAll('[data-district]')) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.district) === index));
+    }
+    detail.innerHTML = '<img src="' + asset(project.image) + '" alt=""><span class="project-tag">' + project.status + '</span><h3>' + project.name + '</h3><p class="korean">' + (project.korean || project.label) + '</p><p>' + project.description + '</p><a class="primary-button" href="' + link(project.folder) + '" aria-label="' + project.label + '">세계 입장 <span aria-hidden="true">↗</span></a>';
+  }
+  function setMode(mode) {
+    list.hidden = mode !== 'list';
+    map.hidden = mode !== 'map';
+    for (const button of container.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    if (mode === 'map') {
+      if (!cityArt.hasAttribute('src')) cityArt.src = asset('map.webp');
+      selectDistrict(selected);
+    }
+  }
+  container.addEventListener('click', event => {
+    const mode = event.target.closest('[data-mode]');
+    const district = event.target.closest('[data-district]');
+    if (mode) { setMode(mode.dataset.mode); update({ explorer: mode.dataset.mode }); }
+    if (district) selectDistrict(Number(district.dataset.district));
+  });
+  setMode(settings.explorer);
+  return setMode;
+}

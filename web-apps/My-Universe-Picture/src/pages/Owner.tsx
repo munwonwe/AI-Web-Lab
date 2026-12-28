@@ -16,9 +16,10 @@ export function Owner() {
   return (
     <>
       <PageHeading
-        label="ROOM OWNER"
+        label="ABOUT · 나에 대하여"
         title="주인장"
         description={profile?.intro}
+        art="morning.webp"
       />
       {profile && (
         <section className="panel content-panel owner-page">

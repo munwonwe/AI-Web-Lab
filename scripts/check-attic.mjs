@@ -38,7 +38,7 @@ try {
   failures++;
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE });
 try {
   const page = await browser.newPage();
   const challengeStatuses = new Set();

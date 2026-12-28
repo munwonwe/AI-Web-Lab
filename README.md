@@ -1,6 +1,8 @@
 # AI-Web-Lab
 
-AI 기반 웹 개발 및 실험 연구소입니다. 홈페이지의 **테스트용 웹앱** 메뉴에서 다섯 웹 프로젝트를 찾을 수 있습니다.
+AI 기반 웹 개발 및 실험 연구소입니다. **DREAMSCAPE EDITION**의 세계 탐험에서 다섯 웹 프로젝트를 목록과 인터랙티브 도시 지도로 찾아볼 수 있습니다.
+
+포털은 정적 HTML, CSS, JavaScript 모듈과 Canvas, Web Audio API로 구성됩니다. 7가지 가상 도시 환경은 브라우저 현지 시각, 수동 선택 또는 랜덤 모드로 전환됩니다. 환경음은 기본적으로 꺼져 있으며 사용자가 재생할 때만 생성합니다. 포털 소스와 WebP 자산은 `portal/`에 있습니다. [Dreamscape 개발 및 자산 안내](docs/DREAMSCAPE.md)
 
 개발을 시작하려면 `git clone https://github.com/munwonwe/AI-Web-Lab.git`으로 통합 저장소를 받습니다. VS Code에서는 AI-Web-Lab 폴더를 열고 앱별 명령은 해당 `web-apps/` 하위 디렉터리에서 실행합니다. My-Universe-Picture의 기존 VS Code 실행 프로필을 사용하려면 그 앱 폴더를 별도 창에서 엽니다. GitHub Desktop에서는 **File → Clone repository → URL**에서 통합 저장소 주소를 사용합니다.
 
@@ -26,10 +28,10 @@ Node.js 24.22.3, npm, Python 3를 사용합니다. 각 앱은 아래 디렉터�
 for app in hwaro-samjung Frontier EnglishTown My-Universe-Picture; do
   npm --prefix "web-apps/$app" ci || exit 1
 done
-python3 scripts/preview-portal.py
+node scripts/preview-site.mjs
 ```
 
-브라우저에서 `http://127.0.0.1:3000/AI-Web-Lab/`을 열고 **테스트용 웹앱**에서 앱을 선택합니다. 포트가 사용 중이면 `--port`로 지정합니다. 미리보기는 공개 사이트와 동일한 하위 경로로 각 앱의 빌드를 제공합니다. 소스 변경 후 미리보기를 다시 실행하면 새 결과를 볼 수 있습니다.
+Windows PowerShell에서는 `npm.cmd`를 사용합니다. Node 기반 통합 미리보기는 Python 설치 없이 실행할 수 있습니다. 브라우저에서 `http://127.0.0.1:3000/AI-Web-Lab/`을 열고 **세계 탐험**에서 앱을 선택합니다. 포트가 사용 중이면 `--port`로 지정합니다. 미리보기는 공개 사이트와 동일한 하위 경로로 각 앱의 빌드를 제공합니다. 소스 변경 후 미리보기를 다시 실행하면 새 결과를 볼 수 있습니다. 기존 Python 진입점도 동일한 Node 빌더를 호출합니다.
 
 ## GitHub Pages
 

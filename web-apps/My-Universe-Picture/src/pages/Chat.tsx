@@ -116,7 +116,8 @@ export default function Chat() {
       <PageHeading
         label="ATTIC AI"
         title="다락방 AI"
-        description="궁금한 것을 물어보세요."
+         description="따뜻한 차 한 잔과 함께 궁금한 것을 나눠보세요."
+         art="cups.webp"
       />
       <section
         className="panel content-panel chat-panel"

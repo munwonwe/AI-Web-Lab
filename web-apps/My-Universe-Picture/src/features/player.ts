@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { createRain } from "./rain.ts";
+import type { AtticEnvironment } from "./environment.ts";
 
-export function useRainPlayer(level: number) {
+export function useRainPlayer(level: number, environment: AtticEnvironment) {
   const track = useRef<Awaited<ReturnType<typeof createRain>> | undefined>(
     undefined,
   );
   const [playing, setPlaying] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const latest = useRef({level, environment});
   useEffect(
     () => () => {
       track.current?.stop();
@@ -15,13 +17,19 @@ export function useRainPlayer(level: number) {
     [],
   );
   useEffect(() => {
+    latest.current = {level, environment};
     track.current?.volume(level);
-  }, [level]);
+    track.current?.environment(environment);
+  }, [level, environment]);
   async function toggle() {
     setPending(true);
     setError("");
     try {
-      if (!track.current) track.current = await createRain(level);
+      if (!track.current) {
+        track.current = await createRain(level, environment);
+        track.current.environment(latest.current.environment);
+        track.current.volume(latest.current.level);
+      }
       else if (playing) await track.current.pause();
       else await track.current.resume();
       setPlaying(!playing);

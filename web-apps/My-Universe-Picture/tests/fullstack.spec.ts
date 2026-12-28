@@ -30,6 +30,7 @@ test("shares the public screens and supports administrator draft, publish and de
   await expect(
     editor.getByRole("button", { name: "브라우저 통합 기록 · 초안" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "메뉴 열기" }).click();
   await page.getByRole("link", { name: "게시판", exact: true }).click();
   await expect(
     page.getByRole("link", { name: "브라우저 통합 기록" }),
@@ -46,6 +47,7 @@ test("shares the public screens and supports administrator draft, publish and de
   await expect(
     editor.getByRole("button", { name: "브라우저 통합 기록 · 공개" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "메뉴 열기" }).click();
   await page.getByRole("link", { name: "게시판", exact: true }).click();
   await page.getByRole("link", { name: "브라우저 통합 기록" }).click();
   await expect(

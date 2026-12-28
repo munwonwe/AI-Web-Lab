@@ -21,7 +21,8 @@ test("miniroom, audio, stored skin and responsive layout under Pages base", asyn
         .locator(".room-image")
         .evaluate((image: HTMLImageElement) => image.naturalWidth),
     )
-    .toBe(1536);
+    .toBeGreaterThan(1400);
+  await expect(page.locator(".room-image")).toHaveAttribute("src", /dreamscape\/rain-room\.webp/);
   await page.screenshot({
     path: info.outputPath("home-desktop.png"),
     fullPage: true,
@@ -130,6 +131,29 @@ test("restricted browser storage falls back to defaults", async ({ page }) => {
   ).toBeVisible();
   await page.getByRole("button", { name: "효과 켜짐" }).click();
   await expect(page.locator(".rain")).toHaveCount(0);
+});
+
+test("legacy preferences survive the new room and environment settings", async ({page}) => {
+  await page.addInitScript(() => {
+    const key = "rainy-attic-picture.preferences.v1";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({
+      skin: "amber", motion: false, lights: true, volume: 43, muted: false,
+      saved: ["welcome"], recent: ["room"]
+    }));
+  });
+  await page.goto(base + "#/board");
+  await expect(page.locator(".site")).toHaveAttribute("data-skin","amber");
+  await expect(page.locator(".site")).toHaveAttribute("data-motion","off");
+  await page.getByRole("button",{name:"즐겨찾기"}).click();
+  await expect(page.locator(".board-row")).toHaveCount(1);
+  await expect(page.locator(".board-row")).toContainText("다락방을 열었습니다");
+  await page.goto(base + "#/settings");
+  await expect(page.getByRole("slider",{name:"볼륨"})).toHaveValue("43");
+  await page.getByLabel("창밖 풍경").selectOption("winter");
+  await page.reload();
+  await expect(page.locator(".site")).toHaveAttribute("data-environment","winter");
+  await page.goto(base + "#/board?view=saved");
+  await expect(page.locator(".board-row")).toHaveCount(1);
 });
 
 test("static mode never requests the database API or exposes the admin route", async ({

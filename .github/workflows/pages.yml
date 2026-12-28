@@ -71,7 +71,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check paths and app behavior at desktop and mobile widths
         run: |
-          python3 -m http.server 3000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/pages" &
+          node scripts/preview-site.mjs --site-dir "$RUNNER_TEMP/pages" --port 3000 &
           server=$!
           trap 'kill "$server"' EXIT
           curl --fail --silent --show-error --retry 5 --retry-connrefused             http://127.0.0.1:3000/AI-Web-Lab/version.json
