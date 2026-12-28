@@ -10,24 +10,24 @@ import {
 } from "lucide-react";
 import { NavLink, Link, Outlet, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { asset, data } from "../content.ts";
+import { asset } from "../content.ts";
 import { usePreferences } from "../features/preferences.ts";
 import { useRainPlayer } from "../features/player.ts";
 
-type Profile = typeof data.profile;
-export type Site = {
-  profile: Profile;
-  settings: typeof data.settings;
+import { apiMode, useSiteContent } from "../features/content-api.ts";
+import type { Profile } from "../../shared/contracts.ts";
+
+export type Site = ReturnType<typeof useSiteContent> & {
   preferences: ReturnType<typeof usePreferences>;
   audio: ReturnType<typeof useRainPlayer>;
 };
 export function Frame() {
   const { pathname } = useLocation();
-  const preferences = usePreferences();
+  const content = useSiteContent();
+  const preferences = usePreferences(content.settings.theme);
   const audio = useRainPlayer(preferences.muted ? 0 : preferences.volume / 100);
   const site: Site = {
-    profile: data.profile,
-    settings: data.settings,
+    ...content,
     preferences,
     audio,
   };
@@ -86,6 +86,12 @@ export function Frame() {
       </header>
       <main className="wrap main" id="main" tabIndex={-1}>
         <div className="page-transition" key={pathname}>
+          {pathname !== "/chat" && content.contentState === "error" && (
+            <p className="notice" role="alert">
+              서버 콘텐츠를 불러오지 못했습니다.{" "}
+              <button onClick={content.reloadContent}>다시 시도</button>
+            </p>
+          )}
           <Outlet context={site} />
         </div>
       </main>
@@ -94,6 +100,7 @@ export function Frame() {
           <MoonStar size={15} /> My-Universe <span className="footer-dot" />{" "}
           Rainy Attic
         </span>
+        {apiMode && <Link to="/admin">관리자</Link>}
         {pathname !== "/" && audio.playing && (
           <button
             className="motion"

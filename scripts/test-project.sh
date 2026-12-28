@@ -34,6 +34,8 @@ case "${1:-}" in
     npm test
     npm run build
     npm run test:e2e
+    npm run build:fullstack
+    npm run test:e2e:fullstack
     ;;
   *)
     printf '%s\n' 'Supply one of the five app directory names.' >&2

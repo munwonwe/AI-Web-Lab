@@ -131,3 +131,22 @@ test("restricted browser storage falls back to defaults", async ({ page }) => {
   await page.getByRole("button", { name: "효과 켜짐" }).click();
   await expect(page.locator(".rain")).toHaveCount(0);
 });
+
+test("static mode never requests the database API or exposes the admin route", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.includes("/api/"))
+      requests.push(request.url());
+  });
+  await page.goto("/My-Universe-Picture/#/board/welcome");
+  await expect(
+    page.getByRole("heading", { name: "다락방을 열었습니다" }),
+  ).toBeVisible();
+  await page.goto("/My-Universe-Picture/#/admin");
+  await expect(
+    page.getByRole("heading", { name: "페이지를 찾을 수 없습니다" }),
+  ).toBeVisible();
+  expect(requests).toEqual([]);
+});
