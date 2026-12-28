@@ -2,6 +2,8 @@
 
 AI-Web-Lab의 다락방 개발 원본입니다. 홈, 주인장, 게시판, 사진 갤러리, Attic AI는 하나의 React 프론트엔드를 공유합니다. GitHub Pages에서는 공개 Markdown·JSON을 사용하고, 풀스택 환경에서는 Express와 SQLite로 게시글 및 관리자 기능을 제공합니다.
 
+The Rainy Attic은 기존 해시 경로를 보존하면서 작은 책상 `#/journal`, 천장 너머 `#/night-sky`, 환경 설정 `#/settings`를 추가합니다. 기존 게시판·갤러리·관리자·Attic AI 주소와 기존 저장 키를 유지합니다. 다섯 가지 실내 환경과 선택형 합성 소리를 지원합니다. 자동 전환은 기기의 현지 시각을 사용합니다.
+
 ## 정적 모드 · PowerShell / VS Code
 
 Node.js 24.22.3과 npm 11.19.1 기준입니다. GitHub Desktop에서 `https://github.com/munwonwe/AI-Web-Lab.git`을 복제한 뒤 VS Code로 `web-apps/My-Universe-Picture/`를 엽니다. 테스트 전에 Chromium을 설치합니다.

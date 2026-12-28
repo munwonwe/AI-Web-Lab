@@ -136,16 +136,17 @@ test("waits for the vendor onload signal and shares a single script across navig
       .getByRole("status")
       .filter({ hasText: "보안 인증을 불러오는 중입니다." }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "홈", exact: true }).click();
-  await page.getByRole("link", { name: "Attic AI" }).click();
+  const navigation = page.getByRole("navigation", { name: "주 메뉴" });
+  await navigation.getByRole("link", { name: "다락방", exact: true }).click();
+  await navigation.getByRole("link", { name: "Attic AI", exact: true }).click();
   await page.evaluate(() =>
     window.dispatchEvent(new Event("mock-script-ready")),
   );
   await expect(verify).toHaveCount(1);
   await expect(verify).toHaveAttribute("data-mounts", "1");
-  await page.getByRole("link", { name: "홈", exact: true }).click();
+  await navigation.getByRole("link", { name: "다락방", exact: true }).click();
   await expect(verify).toHaveCount(0);
-  await page.getByRole("link", { name: "Attic AI" }).click();
+  await navigation.getByRole("link", { name: "Attic AI", exact: true }).click();
   await expect(verify).toHaveAttribute("data-mounts", "2");
   expect(loading.requests).toBe(1);
   expect(errors).toEqual([]);

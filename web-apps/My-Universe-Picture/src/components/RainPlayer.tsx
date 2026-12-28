@@ -8,12 +8,15 @@ import {
 } from "lucide-react";
 import { useOutletContext } from "react-router-dom";
 import { data } from "../content.ts";
+import { environments } from "../features/environment.ts";
 import type { Site } from "./Frame.tsx";
 export function RainPlayer() {
-  const { audio, preferences } = useOutletContext<Site>();
+  const { audio, preferences, audioEnvironment } = useOutletContext<Site>();
   const { playing, pending, error, toggle } = audio;
   const { muted, volume, patch } = preferences;
   const track = data.audio[0];
+  const sound = environments.find(item=>item.id===audioEnvironment)?.sound ?? track?.name;
+  const actionLabel = audioEnvironment === "rain" ? "빗소리" : "환경음";
   return (
     <section className="panel player" id="rain-player">
       <div className="panel-label">
@@ -27,14 +30,13 @@ export function RainPlayer() {
               <CloudRain size={21} />
             </span>
             <span>
-              <strong>{track.name}</strong>
-              <small>{track.caption}</small>
+              <strong>{sound}</strong>
             </span>
             <button
               className="play"
               onClick={() => void toggle()}
               disabled={pending}
-              aria-label={playing ? "빗소리 일시정지" : "빗소리 재생"}
+              aria-label={playing ? actionLabel + " 일시정지" : actionLabel + " 재생"}
             >
               {playing ? <Pause size={17} /> : <Play size={17} />}
             </button>

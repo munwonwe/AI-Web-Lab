@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { checkPortal } from './check-portal.mjs';
+import { checkAtticRedesign } from './check-attic-redesign.mjs';
 
 const require = createRequire(new URL('../web-apps/hwaro-samjung/package.json', import.meta.url));
 const { chromium, expect } = require('@playwright/test');
@@ -38,7 +40,7 @@ const apps = [
     '#/visit', '#/daily', '#/treasure', '#/place/cafe',
   ] },
   { folder: 'My-Universe-Picture', label: '비 오는 다락방', routes: [
-    '#/owner', '#/board', '#/board/gallery', '#/missing-page',
+    '#/owner', '#/board', '#/board/gallery', '#/journal', '#/night-sky', '#/settings', '#/missing-page',
   ] },
 ];
 
@@ -114,6 +116,8 @@ async function independentPage(options, problems) {
 }
 
 try {
+  await checkPortal(browser, site);
+  await checkAtticRedesign(browser, site);
   for (const viewport of viewports) {
     const problems = new Set();
     const page = await independentPage({ viewport }, problems);
@@ -141,17 +145,17 @@ try {
       assert.equal((await build.json()).revision, revision);
     }
 
-    for (const path of ['', 'experiments/', 'prototypes/', 'archive/', '404.html', 'web-apps/']) {
+    for (const path of ['', 'research/', 'experiments/', 'prototypes/', 'archive/', 'about/', 'settings/', '404.html', 'web-apps/']) {
       await checkDocument(page, url(path), viewport.width);
     }
-    if (prefix.protocol === 'https:') {
-      const missing = await page.request.get(url('missing-ai-web-lab-page/'));
-      assert.equal(missing.status(), 404);
-      assert.match(await missing.text(), /페이지를 찾을 수 없습니다/);
-    }
-    await page.getByRole('link', { name: /연구소 홈/ }).click();
+    const missing = await page.request.get(url('missing-ai-web-lab-page/'));
+    assert.equal(missing.status(), 404);
+    assert.match(await missing.text(), /페이지를 찾을 수 없습니다/);
+    await page.getByRole('link', { name: 'AI-Web-Lab 연구소 홈', exact: true }).click();
     await expect(page).toHaveURL(site);
-    await page.getByRole('link', { name: /테스트용 웹앱/ }).click();
+    const menu = page.getByRole('button', { name: '메뉴 열기' });
+    if (await menu.isVisible()) await menu.click();
+    await page.getByRole('link', { name: '테스트용 웹앱', exact: true }).click();
     await expect(page).toHaveURL(url('web-apps/'));
 
     for (const { folder, label, routes } of apps) {

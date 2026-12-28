@@ -1,4 +1,10 @@
-export async function createRain(volume: number) {
+import type { AtticEnvironment } from "./environment.ts";
+
+const frequencies: Record<AtticEnvironment, number> = {
+  rain: 3800, winter: 610, morning: 820, sunset: 420, sky: 180
+};
+
+export async function createRain(volume: number, environment: AtticEnvironment) {
   const context = new AudioContext();
   try {
     await context.resume();
@@ -19,7 +25,7 @@ export async function createRain(volume: number) {
     source.buffer = buffer;
     source.loop = true;
     filter.type = "lowpass";
-    filter.frequency.value = 3800;
+    filter.frequency.value = frequencies[environment];
     gain.gain.value = volume;
     source.connect(filter).connect(gain).connect(context.destination);
     source.start();
@@ -28,6 +34,8 @@ export async function createRain(volume: number) {
       resume: () => context.resume(),
       volume: (value: number) =>
         gain.gain.setTargetAtTime(value, context.currentTime, 0.04),
+      environment: (value: AtticEnvironment) =>
+        filter.frequency.setTargetAtTime(frequencies[value], context.currentTime, 0.4),
       stop: () => {
         source.stop();
         void context.close();

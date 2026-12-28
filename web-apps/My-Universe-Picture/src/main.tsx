@@ -6,11 +6,14 @@ import { Home } from "./pages/Home.tsx";
 import { Owner } from "./pages/Owner.tsx";
 import { Board, PostDetail } from "./pages/Board.tsx";
 import { Gallery } from "./pages/Gallery.tsx";
+import { Journal } from "./pages/Journal.tsx";
+import { NightSky, AtticEnvironmentPage } from "./pages/NightSky.tsx";
 import { apiMode } from "./features/content-api.ts";
 import "./styles/site.css";
 import "./styles/home.css";
 import "./styles/content.css";
 import "./styles/static.css";
+import "./styles/attic.css";
 
 const Chat = lazy(() => import("./pages/Chat.tsx"));
 const Admin = apiMode ? lazy(() => import("./pages/Admin.tsx")) : null;
@@ -31,6 +34,9 @@ createRoot(document.getElementById("root")!).render(
           }
         />
         <Route path="owner" element={<Owner />} />
+        <Route path="journal" element={<Journal />} />
+        <Route path="night-sky" element={<NightSky />} />
+        <Route path="settings" element={<AtticEnvironmentPage />} />
         {Admin && (
           <Route
             path="admin"

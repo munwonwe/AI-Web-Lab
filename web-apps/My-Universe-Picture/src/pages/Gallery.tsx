@@ -69,7 +69,7 @@ export function Gallery() {
       <Link className="subtle back" to="/board">
         ← 게시판
       </Link>
-      <PageHeading label="GALLERY" title="사진 갤러리" />
+      <PageHeading label="GALLERY · 기억의 벽" title="사진 갤러리" description="작은 순간을 오래 머물게 하는 사진첩." art="wall.webp" />
       <section className="panel content-panel">
         <div className="filters">
           <select

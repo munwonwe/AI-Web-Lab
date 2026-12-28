@@ -48,9 +48,10 @@ export function Board() {
   return (
     <>
       <PageHeading
-        label="NOTEBOOK"
-        title="게시판"
-        description="일상과 생각을 남겨두는 기록장."
+        label="STORIES · 게시판"
+        title="생각의 서랍"
+        description="일상과 생각을 편지처럼 남겨 두는 기록장."
+        art="drawer.webp"
       />
       <section className="panel content-panel">
         <div className="board-tools">
