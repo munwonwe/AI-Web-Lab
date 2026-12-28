@@ -1,8 +1,8 @@
 # My-Universe-Picture · 비 오는 다락방
 
-My-Universe의 미니룸을 GitHub Pages에서 운영하는 독립 정적 버전입니다. 홈과 주인장, 정적 게시판·갤러리를 제공하며 브라우저마다 스킨, 환경음, 즐겨찾기, 최근 읽은 글이 저장됩니다. Express와 SQLite 없이 정적 파일만 사용합니다.
+AI-Web-Lab의 다락방 개발 원본입니다. 홈, 주인장, 게시판, 사진 갤러리, Attic AI는 하나의 React 프론트엔드를 공유합니다. GitHub Pages에서는 공개 Markdown·JSON을 사용하고, 풀스택 환경에서는 Express와 SQLite로 게시글 및 관리자 기능을 제공합니다.
 
-## PowerShell / VS Code
+## 정적 모드 · PowerShell / VS Code
 
 Node.js 24.22.3과 npm 11.19.1 기준입니다. GitHub Desktop에서 `https://github.com/munwonwe/AI-Web-Lab.git`을 복제한 뒤 VS Code로 `web-apps/My-Universe-Picture/`를 엽니다. 테스트 전에 Chromium을 설치합니다.
 
@@ -28,3 +28,18 @@ npm.cmd run preview
 운영 주소는 [비 오는 다락방](https://munwonwe.github.io/AI-Web-Lab/My-Universe-Picture/)입니다.
 
 [Attic AI 설정과 로컬·운영 검증 방법](docs/ATTIC_AI.md)
+
+## 풀스택 모드
+
+Node.js 24와 npm을 사용합니다. 프로젝트 디렉터리에서 아래 명령을 실행한 뒤 `#/admin` 관리자 화면으로 이동합니다. 개발 주소는 `http://127.0.0.1:4173/My-Universe-Picture/`입니다.
+
+```sh
+npm ci
+npm run build:fullstack
+npm run admin:create
+npm start
+```
+
+프론트엔드의 핫 리로드가 필요하면 첫 터미널에서 `npm run dev:api`, 두 번째에서 `npm run dev:fullstack`을 실행하고 `http://localhost:5173/My-Universe-Picture/`를 엽니다. Vite는 같은 출처의 콘텐츠 API 요청을 4173번 포트로 전달합니다.
+
+운영 환경 변수, API, 데이터베이스 백업·복원은 [풀스택 운영 가이드](docs/FULLSTACK.md)를 참고하세요. 공개 반영 대상은 [공개 검수 문서](docs/PUBLIC_REVIEW.md)에 있습니다.

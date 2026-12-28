@@ -1,6 +1,7 @@
 import data from "./generated-content.json";
 export { data };
 export type Post = (typeof data.posts)[number];
+import type { PublicContent } from "../shared/contracts.ts";
 export const asset = (path: string) => import.meta.env.BASE_URL + path;
 export function dateLabel(value: string) {
   return new Intl.DateTimeFormat("ko-KR", {
@@ -9,13 +10,14 @@ export function dateLabel(value: string) {
   }).format(new Date(value));
 }
 export function searchPosts(
+  posts: PublicContent["posts"],
   q: string,
   category: string,
   tag: string,
   oldest: boolean,
 ) {
   const query = q.trim().toLowerCase();
-  const results = data.posts.filter(
+  const results = posts.filter(
     (post) =>
       (!category || post.category === category) &&
       (!tag || post.tags.includes(tag)) &&

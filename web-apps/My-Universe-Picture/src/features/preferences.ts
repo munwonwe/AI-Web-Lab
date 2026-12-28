@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { data } from "../content.ts";
+import { apiMode } from "./content-api.ts";
 
 type Preferences = {
   skin: string;
@@ -10,7 +11,12 @@ type Preferences = {
   saved: string[];
   recent: string[];
 };
-const key = "rainy-attic-picture.preferences.v1";
+const key = "rainy-attic-picture.preferences.v1" + (apiMode ? ".api" : "");
+const isPostId = (id: unknown): id is string =>
+  typeof id === "string" &&
+  (apiMode
+    ? /^(?:[a-z0-9]+(?:-[a-z0-9]+)*|~[1-9][0-9]*)$/.test(id)
+    : data.posts.some((p) => p.id === id));
 const defaults: Preferences = {
   skin: data.settings.theme,
   motion: true,
@@ -20,13 +26,13 @@ const defaults: Preferences = {
   saved: [],
   recent: [],
 };
-function load(): Preferences {
+function load(): Omit<Preferences, "skin"> & { skin: string | undefined } {
   try {
     const value = JSON.parse(localStorage.getItem(key) ?? "{}") ?? {};
     return {
       skin: data.themes.some((x) => x.id === value.skin)
         ? value.skin
-        : defaults.skin,
+        : undefined,
       motion:
         typeof value.motion === "boolean" ? value.motion : defaults.motion,
       lights:
@@ -36,19 +42,21 @@ function load(): Preferences {
         : defaults.volume,
       muted: value.muted === true,
       saved: Array.isArray(value.saved)
-        ? data.posts.filter((p) => value.saved.includes(p.id)).map((p) => p.id)
+        ? apiMode
+          ? [...new Set<unknown>(value.saved)].filter(isPostId)
+          : data.posts
+              .filter((p) => value.saved.includes(p.id))
+              .map((p) => p.id)
         : [],
       recent: Array.isArray(value.recent)
-        ? [...new Set<unknown>(value.recent)]
-            .filter((id): id is string => data.posts.some((p) => p.id === id))
-            .slice(0, 8)
+        ? [...new Set<unknown>(value.recent)].filter(isPostId).slice(0, 8)
         : [],
     };
   } catch {
     return defaults;
   }
 }
-export function usePreferences() {
+export function usePreferences(defaultSkin: string) {
   const [value, set] = useState(load);
   useEffect(() => {
     try {
@@ -70,11 +78,13 @@ export function usePreferences() {
   );
   return {
     ...value,
+    skin: value.skin ?? defaultSkin,
     patch: (patch: Partial<Preferences>) =>
       set((previous) => ({ ...previous, ...patch })),
     reset: () =>
       set((previous) => ({
         ...defaults,
+        skin: undefined,
         saved: previous.saved,
         recent: previous.recent,
       })),

@@ -7,25 +7,26 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import { PageHeading, type Site } from "../components/Frame.tsx";
-import { data, dateLabel, searchPosts } from "../content.ts";
+import { dateLabel, searchPosts } from "../content.ts";
 
 const pageSize = 6;
 const PostMarkdown = lazy(() => import("../components/PostMarkdown.tsx"));
 export function Board() {
   const [params, setParams] = useSearchParams();
-  const { preferences } = useOutletContext<Site>();
+  const { preferences, posts, categories } = useOutletContext<Site>();
   const category = params.get("category") ?? "";
   const tag = params.get("tag") ?? "";
   const oldest = params.get("sort") === "oldest";
   const view = params.get("view") ?? "";
   const query = params.get("q") ?? "";
-  const tags = [...new Set(data.posts.flatMap((post) => post.tags))];
-  const results = searchPosts(query, category, tag, oldest).filter((post) =>
-    view === "saved"
-      ? preferences.saved.includes(post.id)
-      : view === "recent"
-        ? preferences.recent.includes(post.id)
-        : true,
+  const tags = [...new Set(posts.flatMap((post) => post.tags))];
+  const results = searchPosts(posts, query, category, tag, oldest).filter(
+    (post) =>
+      view === "saved"
+        ? preferences.saved.includes(post.id)
+        : view === "recent"
+          ? preferences.recent.includes(post.id)
+          : true,
   );
   if (view === "recent")
     results.sort(
@@ -86,7 +87,7 @@ export function Board() {
           </select>
         </div>
         <div className="filters" aria-label="카테고리">
-          {["", ...data.categories].map((item) => (
+          {["", ...categories].map((item) => (
             <button
               key={item}
               aria-pressed={category === item}
@@ -172,16 +173,16 @@ export function Board() {
 
 export function PostDetail() {
   const { id } = useParams();
-  const { preferences } = useOutletContext<Site>();
+  const { preferences, posts, contentState } = useOutletContext<Site>();
   const { remember } = preferences;
   const [feedback, setFeedback] = useState("");
-  const index = data.posts.findIndex((item) => item.id === id);
-  const post = data.posts[index];
+  const index = posts.findIndex((item) => item.id === id);
+  const post = posts[index];
   useEffect(() => {
     if (post) remember(post.id);
   }, [post, remember]);
   const related = post
-    ? data.posts
+    ? posts
         .filter(
           (item) =>
             item.id !== post.id &&
@@ -203,7 +204,9 @@ export function PostDetail() {
       <Link className="subtle back" to="/board">
         <ArrowLeft size={16} /> 게시판
       </Link>
-      {!post ? (
+      {contentState === "error" ? null : contentState === "loading" ? (
+        <p role="status">게시글을 불러오는 중입니다.</p>
+      ) : !post ? (
         <p className="notice" role="alert">
           게시글을 찾을 수 없습니다.
         </p>
@@ -244,20 +247,14 @@ export function PostDetail() {
             <PostMarkdown body={post.body} />
           </Suspense>
           <nav className="post-neighbors" aria-label="인접 게시글">
-            {data.posts[index + 1] && (
-              <Link
-                className="subtle"
-                to={"/board/" + data.posts[index + 1].id}
-              >
-                이전 글 · {data.posts[index + 1].title}
+            {posts[index + 1] && (
+              <Link className="subtle" to={"/board/" + posts[index + 1].id}>
+                이전 글 · {posts[index + 1].title}
               </Link>
             )}
-            {data.posts[index - 1] && (
-              <Link
-                className="subtle"
-                to={"/board/" + data.posts[index - 1].id}
-              >
-                다음 글 · {data.posts[index - 1].title}
+            {posts[index - 1] && (
+              <Link className="subtle" to={"/board/" + posts[index - 1].id}>
+                다음 글 · {posts[index - 1].title}
               </Link>
             )}
           </nav>

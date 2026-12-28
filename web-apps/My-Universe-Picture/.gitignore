@@ -10,3 +10,4 @@ playwright-report/
 *.db-*
 data/
 backups/
+dist-fullstack/

@@ -35,7 +35,7 @@ const calendar = new Intl.DateTimeFormat("ko-KR", {
 });
 
 export function Home() {
-  const { profile, settings, preferences } = useOutletContext<Site>();
+  const { profile, settings, preferences, posts } = useOutletContext<Site>();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 15000);
@@ -167,7 +167,7 @@ export function Home() {
           <section className="panel counters" aria-label="공개 콘텐츠">
             <div>
               <span>공개 기록</span>
-              <strong>{data.posts.length}</strong>
+              <strong>{posts.length}</strong>
             </div>
             <div>
               <span>공개 사진</span>
@@ -215,10 +215,10 @@ export function Home() {
             전체 보기 <ArrowRight size={15} />
           </Link>
         </div>
-        {data.posts.length === 0 && (
+        {posts.length === 0 && (
           <p className="muted">아직 공개한 기록이 없습니다.</p>
         )}
-        {data.posts.slice(0, 3).map((post) => (
+        {posts.slice(0, 3).map((post) => (
           <Link to={"/board/" + post.id} className="recent-row" key={post.id}>
             <span className="chip">{post.category}</span>
             <strong>{post.title}</strong>

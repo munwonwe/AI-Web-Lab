@@ -7,6 +7,6 @@
 | frontend/src/styles          | src/styles의 동일 세 파일과 새로운 static.css            |
 | frontend/public의 WebP 두 건 | public의 동일 두 이미지 및 별도 자른 갤러리 삽화         |
 | Home, Owner, Frame 및 rain   | src/pages, src/components, src/features                  |
-| Express 조회와 SQLite        | 승인 대상인 신규 샘플 Markdown·JSON과 콘텐츠 검증        |
+| Express 조회와 SQLite        | 정적 모드의 공개 Markdown·JSON과 콘텐츠 검증, 풀스택 모드의 Express·SQLite        |
 | BrowserRouter                | HashRouter                                               |
-| 관리자·세션·공유 방문자 집계 | 제거. 파일 편집·브라우저별 저장 및 공개 콘텐츠 수로 대체 |
+| 관리자·세션·공유 방문자 집계 | 풀스택에서 관리자·세션·집계 API 제공. 정적 모드는 파일 편집과 브라우저별 설정 저장 사용 |

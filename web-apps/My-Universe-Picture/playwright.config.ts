@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "tests",
+  testIgnore: "**/fullstack.spec.ts",
   workers: 1,
   reporter:
     process.env.GITHUB_ACTIONS === "true" ? [["list"], ["github"]] : "list",

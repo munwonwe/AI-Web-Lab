@@ -6,12 +6,14 @@ import { Home } from "./pages/Home.tsx";
 import { Owner } from "./pages/Owner.tsx";
 import { Board, PostDetail } from "./pages/Board.tsx";
 import { Gallery } from "./pages/Gallery.tsx";
+import { apiMode } from "./features/content-api.ts";
 import "./styles/site.css";
 import "./styles/home.css";
 import "./styles/content.css";
 import "./styles/static.css";
 
 const Chat = lazy(() => import("./pages/Chat.tsx"));
+const Admin = apiMode ? lazy(() => import("./pages/Admin.tsx")) : null;
 
 createRoot(document.getElementById("root")!).render(
   <HashRouter>
@@ -29,6 +31,18 @@ createRoot(document.getElementById("root")!).render(
           }
         />
         <Route path="owner" element={<Owner />} />
+        {Admin && (
+          <Route
+            path="admin"
+            element={
+              <Suspense
+                fallback={<p role="status">관리자 화면을 불러오는 중입니다.</p>}
+              >
+                <Admin />
+              </Suspense>
+            }
+          />
+        )}
         <Route path="board" element={<Board />} />
         <Route path="board/:id" element={<PostDetail />} />
         <Route path="board/gallery" element={<Gallery />} />

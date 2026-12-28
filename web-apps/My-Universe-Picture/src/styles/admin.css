@@ -1,0 +1,26 @@
+.admin-panels {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-form fieldset {
+  border: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.admin-form label,
+.admin-panels section > label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  width: 100%;
+  font: inherit;
+}
