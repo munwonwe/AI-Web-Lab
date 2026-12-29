@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { data } from "../content.ts";
 import { apiMode } from "./content-api.ts";
-import { environments, type AtticEnvironment } from "./environment.ts";
+import { environments, soundChoices, type AtticEnvironment, type EnvironmentMode, type SoundChoice } from "./environment.ts";
 
 type Preferences = {
   skin: string;
@@ -12,7 +12,9 @@ type Preferences = {
   saved: string[];
   recent: string[];
   environment: AtticEnvironment;
-  environmentMode: "manual" | "auto";
+  environmentMode: EnvironmentMode;
+  intensity: number;
+  sound: SoundChoice;
 };
 const key = "rainy-attic-picture.preferences.v1" + (apiMode ? ".api" : "");
 const isPostId = (id: unknown): id is string =>
@@ -30,6 +32,8 @@ const defaults: Preferences = {
   recent: [],
   environment: "rain",
   environmentMode: "manual",
+  intensity: 65,
+  sound: "follow",
 };
 function load(): Omit<Preferences, "skin"> & { skin: string | undefined } {
   try {
@@ -49,7 +53,10 @@ function load(): Omit<Preferences, "skin"> & { skin: string | undefined } {
       environment: environments.some((item) => item.id === value.environment)
         ? value.environment
         : defaults.environment,
-      environmentMode: value.environmentMode === "auto" ? "auto" : "manual",
+      environmentMode: value.environmentMode === "auto" || value.environmentMode === "random" ? value.environmentMode : "manual",
+      intensity: typeof value.intensity === "number" && Number.isFinite(value.intensity)
+        ? Math.min(100,Math.max(0,value.intensity)) : defaults.intensity,
+      sound: soundChoices.some(item=>item.id===value.sound) ? value.sound : defaults.sound,
       saved: Array.isArray(value.saved)
         ? apiMode
           ? [...new Set<unknown>(value.saved)].filter(isPostId)

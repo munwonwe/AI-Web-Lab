@@ -38,7 +38,7 @@ export class SceneManager {
     if (theme === this.current) return true;
     const nextIndex = 1 - this.currentIndex;
     const next = this.images[nextIndex];
-    const url = new URL('portal/assets/' + theme + '.webp', this.base).href;
+    const url = new URL('portal/assets/metro/' + theme + '.webp', this.base).href;
     try {
       const preload = new Image();
       preload.src = url;
@@ -85,7 +85,7 @@ export class ParticleRenderer {
     const box = this.hero.getBoundingClientRect();
     this.width = Math.max(1, box.width);
     this.height = Math.max(1, box.height);
-    const ratio = Math.min(devicePixelRatio || 1, this.lowPower ? 1 : 1.5);
+    const ratio = Math.min(devicePixelRatio || 1, this.lowPower ? 1 : 1.5, Math.sqrt(2400000 / (this.width * this.height)));
     this.canvas.width = Math.round(this.width * ratio);
     this.canvas.height = Math.round(this.height * ratio);
     this.ctx?.setTransform(ratio,0,0,ratio,0,0);
@@ -124,11 +124,16 @@ export class ParticleRenderer {
   tick(timestamp) {
     this.frame = 0;
     if (!this.motion || !this.visible || document.hidden) return;
+    if (this.lowPower && this.last && timestamp - this.last < 32) {
+      this.frame = requestAnimationFrame(this.tick);
+      return;
+    }
     const elapsed = this.last ? Math.min(50,timestamp - this.last) : 16.7;
     this.last = timestamp;
     this.time += elapsed/1000;
     const ctx = this.ctx;
     ctx.clearRect(0,0,this.width,this.height);
+    if (document.body.dataset.page === "home" && !this.lowPower) this.skyTraffic();
     if (this.theme === 'rain' || this.theme === 'storm') this.rain(elapsed);
     else if (this.theme === 'snow') this.snow(elapsed);
     else if (this.theme === 'stars') this.stars(elapsed);
@@ -138,7 +143,7 @@ export class ParticleRenderer {
       const pulse = Math.max(0, Math.sin(this.time * .34) - .985) * 3;
       if (pulse) { ctx.fillStyle = 'rgba(151,184,224,' + pulse + ')'; ctx.fillRect(0,0,this.width,this.height); }
     }
-    if (elapsed > 0) {
+    if (!this.lowPower && elapsed > 0) {
       this.samples.push(elapsed);
       if (this.samples.length === 120) {
         const mean = this.samples.reduce((sum, n) => sum+n,0)/120;
@@ -148,6 +153,29 @@ export class ParticleRenderer {
       }
     }
     this.frame = requestAnimationFrame(this.tick);
+  }
+  skyTraffic() {
+    const ctx = this.ctx;
+    const t = (this.time % 23) / 12;
+    if (t >= 1) return;
+    ctx.save();
+    ctx.translate(this.width * (1.02 - t * .58), this.height * (.21 + .13 * t));
+    ctx.scale(1 - t * .75,1 - t * .75);
+    ctx.globalAlpha = Math.min(1, (1-t)*6) * this.strength;
+    const trail = ctx.createLinearGradient(4,0,92,0);
+    trail.addColorStop(0,'#ffb57d');
+    trail.addColorStop(1,'#ffad7000');
+    ctx.fillStyle = trail;
+    ctx.fillRect(4,0,88,1.4);
+    ctx.fillStyle = '#152344';
+    ctx.beginPath();
+    ctx.ellipse(0,0,14,3.3,-.08,0,2*Math.PI);
+    ctx.fill();
+    ctx.fillStyle = '#a6faff';
+    ctx.fillRect(-11,-2,11,1.6);
+    ctx.fillStyle = '#ffae62';
+    ctx.fillRect(8,0,6,2);
+    ctx.restore();
   }
   stormClouds() {
     const ctx = this.ctx;

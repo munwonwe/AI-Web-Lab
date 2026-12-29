@@ -191,3 +191,17 @@ test("daily mission, treasure, season settings and visit itinerary", async ({ pa
   await page.getByRole("button", { name: "Create demo itinerary" }).click();
   await expect(page.getByRole("status")).toContainText("Demo itinerary");
 });
+
+test("continues learning and offers export when browser storage is blocked", async ({page}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new DOMException("Storage unavailable", "SecurityError"); },
+    });
+  });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Switch to English" }).click();
+  await expect(page.getByRole("alert")).toContainText("Export your passport");
+  await issue(page);
+  await page.goto("#/passport");
+  await expect(page.getByText(/50 XP/)).toBeVisible();
+});

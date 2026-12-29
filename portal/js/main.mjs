@@ -38,7 +38,7 @@ menu?.addEventListener('click', () => {
   }
 });
 navigation?.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
-document.addEventListener('keydown',event => { if(event.key === 'Escape') closeMenu(); });
+document.addEventListener('keydown',event => { if(event.key === 'Escape' && navigation?.classList.contains('open')) { closeMenu(); menu.focus(); } });
 document.querySelectorAll('[data-top]').forEach(button => button.addEventListener('click', () => {
   window.scrollTo({ top:0, behavior:motionEnabled() ? 'smooth' : 'instant' });
 }));

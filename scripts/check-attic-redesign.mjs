@@ -5,7 +5,7 @@ import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const require=createRequire(new URL('../web-apps/hwaro-samjung/package.json',import.meta.url));
 const {chromium,expect}=require('@playwright/test');
-const viewports=[{width:1920,height:1080},{width:1440,height:900},{width:768,height:1024},{width:390,height:844}];
+const viewports=[{width:1920,height:1080},{width:1440,height:900},{width:1280,height:720},{width:768,height:1024},{width:390,height:844},{width:360,height:800}];
 const pages=[['home','', '비 오는 다락방'],['journal','#/journal','작은 책상'],['stories','#/board','생각의 서랍'],['gallery','#/board/gallery','사진 갤러리'],['night','#/night-sky','천장 너머'],['chat','#/chat','다락방 AI'],['about','#/owner','주인장'],['settings','#/settings','다락방의 분위기']];
 const screenshots=process.env.DREAMSCAPE_SCREENSHOTS;
 async function capture(page,name,fullPage=false) {
@@ -23,7 +23,7 @@ export async function checkAtticRedesign(browser,site) {
   // Real Turnstile initialization and CORS are verified by check-attic.mjs.
   const checkedPages=new URL(site).protocol==='https:' ? pages.filter(([name])=>name!=='chat') : pages;
   for(const viewport of viewports) {
-    const context=await browser.newContext({viewport,isMobile:viewport.width===390,hasTouch:viewport.width===390,reducedMotion:'no-preference'});
+    const context=await browser.newContext({viewport,isMobile:viewport.width<=390,hasTouch:viewport.width<=390,reducedMotion:'no-preference'});
     const page=await context.newPage();
     if(viewport.width===1440) await page.addInitScript(()=>{
       const NativeAudioContext=window.AudioContext;
@@ -50,7 +50,13 @@ export async function checkAtticRedesign(browser,site) {
       await page.reload();
       await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
     }
-    const select=page.getByLabel('창밖 풍경');
+    await page.goto(base);
+    await expect(page.locator('.sleepy-pom')).toBeVisible();
+    const windowButton = page.getByRole('button',{name:'창밖 풍경 바꾸기'});
+    if (viewport.width<=390) await windowButton.tap(); else await windowButton.click();
+    await expect(page.locator('.attic-scene')).toHaveAttribute('data-environment','winter');
+    await page.goto(base+'#/settings');
+    const select=page.getByRole('combobox',{name:'창밖 풍경'});
     for(const id of ['rain','winter','morning','sunset','sky']) {
       await select.selectOption(id);
       await expect(page.locator('.site')).toHaveAttribute('data-environment',id);

@@ -82,9 +82,11 @@ const img = import.meta.env.BASE_URL + "village.webp";
 const getRoute = () => location.hash.replace(/^#\/?/, "");
 function App() {
   const [route, setRoute] = useState(getRoute);
-  const [ko, setKo] = useState(
-    () => localStorage.getItem("evergreen-language") !== "en",
-  );
+  const [storageWarning, setStorageWarning] = useState(false);
+  const [ko, setKo] = useState(() => {
+    try { return localStorage.getItem("evergreen-language") !== "en"; }
+    catch { return true; }
+  });
   const [night, setNight] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [season, setSeason] = useState(
@@ -117,15 +119,20 @@ function App() {
   }, []);
   useEffect(() => {
     document.documentElement.lang = ko ? "ko" : "en";
-    localStorage.setItem("evergreen-language", ko ? "ko" : "en");
+    try { localStorage.setItem("evergreen-language", ko ? "ko" : "en"); }
+    catch { setStorageWarning(true); }
   }, [ko]);
   useEffect(() => {
-    if (passport) localStorage.setItem(storageKey, JSON.stringify(passport));
+    if (!passport) return;
+    try { localStorage.setItem(storageKey, JSON.stringify(passport)); }
+    catch { setStorageWarning(true); }
   }, [passport]);
   const earn = (id: string) => {
     if (passport) setPassport((previous) => previous && award(previous, id));
   };
   const stamps = passport?.stamps ?? [];
+  const visited = places.filter(([key]) => stamps.includes(key)).length;
+  const next = places.find(([key]) => !stamps.includes(key));
   const rank = Math.min(4, Math.floor(stamps.length / 3));
   const [page, id] = route.split("/");
   const place = places.find((p) => p[0] === id);
@@ -282,6 +289,10 @@ function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
+        {storageWarning && <p role="alert" className="container">{t(
+          "Browser storage is unavailable. Export your passport before leaving.",
+          "브라우저에 저장할 수 없어요. 창을 닫기 전에 여권을 파일로 백업해 주세요.",
+        )}</p>}
         {!page ? (
           <>
             <section
@@ -302,20 +313,12 @@ function App() {
                 ))}
               </div>
               <div className="hero-inner">
-                <p className="eyebrow">
-                  <span />{" "}
-                  {t("AN IMMERSIVE ENGLISH EXPERIENCE", "몰입형 영어마을 체험")}{" "}
-                  <span />
-                </p>
-                <h1>
-                  A Little Village,
-                  <br />
-                  <em>A Whole New World.</em>
-                </h1>
+                <p className="eyebrow">EVERGREEN · ENGLISH TOWN</p>
+                <h1>{t("A day in", "오늘은 어디에서")}<br/><em>{t("Evergreen", "영어를 쓸까요?")}</em></h1>
                 <p className="hero-copy">
                   {t(
-                    "Step into an English countryside village. Follow the winding lanes, meet new challenges, and make every word part of your adventure.",
-                    "영어로 만나는 작은 마을, 그곳에서 시작되는 새로운 세상.",
+                    "Order tea, catch a train and collect stamps as you explore eight village stops.",
+                    "카페에서 주문하고 기차표를 사며 여덟 곳의 스탬프를 모아 보세요.",
                   )}
                 </p>
                 <div className="actions">
@@ -327,9 +330,7 @@ function App() {
                   </a>
                 </div>
               </div>
-              <a className="hero-bottom" href="#/village">
-                ↓ <span>{t("EXPLORE THE VILLAGE", "마을 둘러보기")}</span>
-              </a>
+              {next && <a className="next-stop" href={"#/place/" + next[0]}>{passport ? t("Next stop", "다음 목적지") : t("Start here", "여권 발급")} · {t(next[1],next[2])} →</a>}
             </section>
             <section className="intro container">
               <div className="ornament">◆</div>
@@ -438,6 +439,11 @@ function App() {
             {page === "village" && (
               <>
                 {title("Explore the Village", "마을 탐험", "THE VILLAGE MAP")}
+                <div className="travel-strip">
+                  <strong>{t("Places completed","장소 스탬프")} {visited} / {places.length}</strong>
+                  <progress aria-label={t("Places completed","방문 완료")} value={visited} max={places.length}/>
+                  {next ? <a href={"#/place/"+next[0]}>{t("Next stop","다음 목적지")} · {t(next[1],next[2])} →</a> : <a href="#/passport">{t("View passport","여권 보기")} →</a>}
+                </div>
                 {map}
                 <div className="place-list">
                   {places.map(([key, en, kr, description, icon]) => (
@@ -505,15 +511,14 @@ function App() {
             )}
             {page === "place" && place && (
               <>
-                {title(place[1], place[2], "EVERGREEN VILLAGE · " + place[4])}
-                <p className="lead">{place[3]}</p>
-                {["cafe", "station", "library"].includes(id) && (
-                  <img
-                    className="location-photo"
-                    src={import.meta.env.BASE_URL + id + ".webp"}
-                    alt={t(place[1], place[2])}
-                  />
-                )}
+                <section className="place-intro">
+                  <div>{title(place[1], place[2], t("VILLAGE MISSION","마을 미션"))}
+                    <p className="lead" lang="en">{place[3]}</p>
+                    <a href="#/village">← {t("Village map","마을 지도")}</a>
+                    {stamps.includes(id) && <strong> · ✓ {t("Stamp earned","스탬프 획득")}</strong>}
+                  </div>
+                  <img className="location-photo" src={import.meta.env.BASE_URL + id + ".webp"} alt={t(place[1], place[2])}/>
+                </section>
                 {id === "immigration" ? (
                   passport ? (
                     <div className="paper">

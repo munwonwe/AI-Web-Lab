@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
 export type AtticEnvironment = "rain" | "winter" | "morning" | "sunset" | "sky";
+export type EnvironmentMode = "manual" | "auto" | "random";
+export type SoundChoice = "follow" | "rain" | "winter" | "morning" | "sky";
 export const environments: { id: AtticEnvironment; name: string; image: string; sound: string }[] = [
   { id: "rain", name: "비 오는 밤", image: "rain-room.webp", sound: "창가의 빗소리" },
   { id: "winter", name: "눈 내리는 겨울밤", image: "winter.webp", sound: "겨울바람" },
@@ -14,7 +16,16 @@ export function environmentForTime(date = new Date()): AtticEnvironment {
   if (hour >= 16 && hour < 19) return "sunset";
   return "sky";
 }
-export function useEnvironment(manual: AtticEnvironment, mode: "manual" | "auto") {
+export const soundChoices: { id: SoundChoice; label: string }[] = [
+  {id:"follow",label:"풍경에 맞춤"}, {id:"rain",label:"창가의 빗소리"},
+  {id:"winter",label:"겨울바람"}, {id:"morning",label:"부드러운 바람"},
+  {id:"sky",label:"조용한 밤"},
+];
+export function randomEnvironment(current: AtticEnvironment): AtticEnvironment {
+  const choices = environments.filter(item=>item.id!==current);
+  return choices[Math.floor(Math.random()*choices.length)].id;
+}
+export function useEnvironment(manual: AtticEnvironment, mode: EnvironmentMode) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     if (mode !== "auto") return;

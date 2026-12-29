@@ -75,7 +75,8 @@ export function dashboard(shop, widgets='') {
   </section></div>`
   const months=Array.from({length:6},(_,i)=>shiftMonth(p.month,i-5))
   return head('경영 대시보드',`${shop.name} · ${monthLabel(p.month)}`,button('경영 보고서','print','document')+link('데이터 입력','break','edit','primary'))
-    + hero + `<div class="section-head dashboard-label"><h2>핵심 운영 지표</h2><p>월 운영 기준</p></div>`
+         + `<nav class="ledger-actions" aria-label="자주 하는 업무">${link("매출·비용 기록","sales","calendar") + link("재고 확인","stock","stock") + link("입출금 일정","cashflow","wallet") + link("백업·복원","data","download")}</nav>`
+ + hero + `<div class="section-head dashboard-label"><h2>핵심 운영 지표</h2><p>월 운영 기준</p></div>`
     + `<div class="priority">${cards([
       ['월 손익분기점',won(r?.breakeven,true),'적자를 피하는 최소 매출','target'],
       ['하루 최소 필요 매출',won(day,true),p.days>0?`월 ${p.days}일 영업 기준`:'영업일을 입력해 주세요','calendar'],

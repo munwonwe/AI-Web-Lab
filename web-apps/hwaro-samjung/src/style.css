@@ -611,3 +611,39 @@ dialog.food-zoom #dialog-content figure img{max-height:calc(100dvh - 205px);heig
   .home-values,.home-menu-dishes,.feature,.feature.reverse{grid-template-columns:minmax(0,1fr)}
   main h1,main h2,main h3{overflow-wrap:anywhere}
 }
+
+/* Garden dining — full-width photograph and compact menu index */
+#intro{position:fixed;inset:auto 20px 20px auto;width:auto;height:auto;padding:8px 12px;z-index:20;border:1px solid var(--line)}
+.intro-inner{flex-direction:row}.intro-inner .button{margin:0}.intro-inner p{animation:none}
+#home.hero{position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;padding:50px var(--gutter) 82px;min-height:clamp(500px,71svh,770px);background:#201b13}
+#home picture{position:absolute;inset:0;min-height:0;height:100%;border-radius:0;z-index:-2}
+#home::after{display:block;z-index:-1;background:linear-gradient(90deg,#10170fd9,transparent 85%),linear-gradient(0deg,#15180ed1,transparent 35%)}
+#home .hero-inner{margin:0;padding:10px 0;max-width:580px}
+#home h1{font-size:clamp(38px,4.4vw,70px);font-weight:500;color:#fffaf2;margin:15px 0}
+#home h1 em,#home .hero-kicker{color:#f3cf91}
+#home .hero-description{color:#f8f1e3;line-height:1.9;margin:6px 0 26px;max-width:38ch}
+#home .hero-bottom{position:absolute;inset:auto var(--gutter) 12px;color:#fff2db;font-size:12px;letter-spacing:.05em;border-top:1px solid #ffffff48}
+#home .button{border-color:#eee2cb;color:#fff;background:#17170f4a}
+#home .primary,#home .button:hover{background:#f6e8cb;color:#2b2f21}
+#home-signature{padding-block:clamp(34px,5vw,72px)}
+.page-hero .page-hero-image{border-radius:0;height:clamp(235px,25vw,360px)}
+.page-hero-content h1{font-size:clamp(34px,4vw,60px)}
+.page-hero--menu{padding-block:22px}
+.page-hero--menu .page-hero-image{height:clamp(165px,17vw,245px)}
+#menu{padding-top:18px}
+.menu-intro{padding-bottom:12px}
+.menu-row{background:transparent}
+.menu-entry-copy strong{line-height:1.45}
+.menu-entry-actions button{min-height:44px}
+@media(max-width:700px){
+ #home.hero{min-height:515px;padding:100px var(--gutter) 86px;justify-content:flex-end}
+ #home::after{background:linear-gradient(0deg,#0c130df5,rgba(17,20,11,.67) 53%,transparent)}
+ #home .hero-bottom{font-size:10px}
+ #home .hero-description{font-size:14px}
+ #home .hero-actions .button{padding-inline:15px}
+ .page-hero--menu .page-hero-image{height:135px}
+ .page-hero--menu .page-hero-content{padding-top:14px}
+ .page-hero--menu .page-hero-content p{display:none}
+ .page-hero--menu{padding-block:10px}
+ .menu-controls{gap:10px}
+}
