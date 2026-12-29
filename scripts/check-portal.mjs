@@ -7,7 +7,7 @@ import { themes, themeForTime, STORAGE_KEY } from '../portal/js/settings.mjs';
 
 const require = createRequire(new URL('../web-apps/hwaro-samjung/package.json', import.meta.url));
 const { chromium, expect } = require('@playwright/test');
-const viewports = [{width:1920,height:1080},{width:1440,height:900},{width:768,height:1024},{width:390,height:844}];
+const viewports = [{width:1920,height:1080},{width:1440,height:900},{width:1280,height:720},{width:768,height:1024},{width:390,height:844},{width:360,height:800}];
 const folders = ['business-toolbox','hwaro-samjung','Frontier','EnglishTown','My-Universe-Picture'];
 const screenshotDir = process.env.DREAMSCAPE_SCREENSHOTS;
 const themeName = id => themes.find(theme => theme.id === id).name;
@@ -29,7 +29,7 @@ export async function checkPortal(browser, site) {
   for(const viewport of viewports) {
     const context = await browser.newContext({
       viewport,reducedMotion:'no-preference',
-      isMobile:viewport.width===390,hasTouch:viewport.width===390
+      isMobile:viewport.width<=390,hasTouch:viewport.width<=390
     });
     const page = await context.newPage();
     if (viewport.width === 1440) {
@@ -59,7 +59,7 @@ export async function checkPortal(browser, site) {
     page.on('response',response=>{if(response.status()>=400)problems.push(response.status()+' '+response.url());});
     page.on('requestfailed',request=>{if(request.failure()?.errorText!=='net::ERR_ABORTED')problems.push(request.url()+' '+request.failure()?.errorText);});
     await page.goto(site);
-    await expect(page.getByRole('heading',{name:'Between Dreams & Tomorrow'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'AI-Web-Lab'})).toBeVisible();
     await expect(page.locator('.scene-image.active')).toHaveAttribute('src',/rain\.webp/);
     await verifyResources(page);
     await screenshot(page,'dreamscape-'+viewport.width+'x'+viewport.height);
@@ -151,7 +151,14 @@ export async function checkPortal(browser, site) {
       await expect(page.locator('.hero')).toHaveAttribute('data-theme','rain');
     }
     await page.keyboard.press('Escape');
-    await page.goto(new URL('web-apps/',site).href);
+    for (const folder of folders) {
+      await expect(page.locator('.metro-lines a[href="' + folder + '/"]')).toBeVisible();
+    }
+    await page.getByRole('link',{name:'도시 탐험하기'}).click();
+    await expect(page.locator('.city-map')).toBeVisible();
+    await page.getByRole('button',{name:/목록 보기/}).click();
+    await page.reload();
+    await expect(page.locator('.project-grid')).toBeVisible();
     await expect(page.locator('.hero')).toHaveAttribute('data-theme','rain');
     await page.getByRole('button',{name:/도시 탐험/}).click();
     await expect(page.locator('.city-map')).toBeVisible();
@@ -201,7 +208,7 @@ export async function checkPortal(browser, site) {
     await verifyResources(page);
     assert.deepEqual(problems,[]);
     await context.close();
-    console.log('PASS Dreamscape',viewport.width+'x'+viewport.height);
+    console.log('PASS Metropolis',viewport.width+'x'+viewport.height);
   }
   const reduced = await browser.newPage({reducedMotion:'reduce',viewport:{width:390,height:844}});
   await reduced.goto(site);

@@ -829,3 +829,42 @@ footer {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+.hero{min-height:clamp(460px,62svh,680px)}
+.hero h1{font-size:clamp(38px,4.4vw,76px);line-height:1.18;letter-spacing:-.045em}
+.hero-copy{font-size:17px;line-height:1.7;max-width:39ch}
+.next-stop{position:absolute;right:6%;bottom:24px;background:#ffefc9;color:#293423;padding:12px 18px;text-decoration:none;box-shadow:0 5px 15px #0f1d1360;font-weight:600;border-radius:3px}
+.page-title{padding:14px 0 12px}
+.page-title h1{font-size:clamp(32px,3.6vw,55px)}
+.travel-strip{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:15px 0;color:var(--accent)}
+.travel-strip a{margin-left:auto;min-height:40px;display:flex;align-items:center}
+progress{accent-color:#729667;max-width:100%;height:10px}
+.map{box-shadow:0 8px 17px #392c161a}
+.pin img{width:clamp(55px,10vw,132px);aspect-ratio:1.35;object-fit:cover;border:4px solid #fff6db;border-radius:50% 50% 7px 7px;box-shadow:0 4px 9px #182b1b63}
+.pin span{position:relative;color:#2d351e;font-size:14px;font-weight:700;margin-top:-6px;line-height:1.45}
+.place-intro{display:grid;grid-template-columns:minmax(0,1fr) 36%;align-items:center;gap:22px;max-width:960px}
+.place-intro .location-photo{height:clamp(150px,16vw,210px);margin:0;border-radius:90px 90px 2px 2px}
+.place-intro .lead{margin:0 0 12px;font-size:17px}
+.place-intro a{color:var(--accent);display:inline-flex;align-items:center;min-height:44px}
+.interior:has(.place-intro){max-width:960px}
+.interior:has(.place-intro) .paper{max-width:100%}
+.lesson progress{width:100%;margin-bottom:10px}
+.answer,.quiet{min-height:44px}
+.lesson .answer.selected{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:700px){
+ .hero{min-height:490px}
+ .hero h1{font-size:clamp(33px,8.6vw,49px)}
+ .hero-copy{font-size:15px}
+ .next-stop{left:18px;right:auto;bottom:20px;font-size:14px}
+ .travel-strip{font-size:14px;gap:5px 10px}
+ .travel-strip a{margin:0}
+ .travel-strip progress{flex:1;min-width:72px}
+ .pin span{font-size:12px}
+ .place-intro{position:relative;display:flex;flex-direction:column-reverse;align-items:stretch;gap:0}
+ .place-intro .location-photo{height:125px;border-radius:3px;margin-top:8px}
+ .place-intro h1{font-size:30px}
+ .place-intro .lead{font-size:15px;margin:0}
+ .place-intro .page-title{padding:10px 0 5px}
+ .interior{padding-top:15px}
+ .place-intro+.paper{margin-top:6px}
+}

@@ -214,7 +214,7 @@ export function Activity({
           className="paper"
           onSubmit={(e) => {
             e.preventDefault();
-            setSubmitted(true);
+            setSubmitted(text.trim().length >= 12);
           }}
         >
           <h3>
@@ -224,12 +224,12 @@ export function Activity({
           </h3>
           <p>
             {id === "lab"
-              ? "A sensor detects a signal. A robot follows a programme. AI can classify patterns in data."
+              ? "A sensor detects a signal. A robot follows a program. AI can classify patterns in data."
               : "Director: “The curtain rises in one minute. Are you ready?” Imagine you are nervous but willing to try."}
           </p>
           <label>
             {id === "lab" ? "Choose a village problem" : "Choose a role"}
-            <select id="role">
+            <select id="role" onChange={()=>setSubmitted(false)}>
               {(id === "lab"
                 ? ["Dry gardens", "Busy crossroads", "Lost parcels"]
                 : ["Performer", "Stage manager", "Narrator"]
@@ -245,6 +245,7 @@ export function Activity({
             <textarea
               required
               minLength={12}
+              placeholder={ko ? "영어로 12자 이상 적어 보세요." : "Write at least 12 characters."}
               value={text}
               onChange={(e) => {
                 setText(e.target.value);
@@ -253,7 +254,7 @@ export function Activity({
             />
           </label>
           <div className="actions">
-            <button className="button">Save rehearsal draft</button>
+            <button className="button" disabled={text.trim().length < 12}>Save rehearsal draft</button>
             {submitted && <Speak value={text} />}
           </div>
           {submitted && (

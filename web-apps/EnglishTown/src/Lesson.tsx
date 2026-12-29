@@ -45,12 +45,15 @@ export function Lesson({
       <p className="eyebrow">
         {step + 1} / {questions.length}
       </p>
-      <h3>{q.situation}</h3>
+      <progress max={questions.length} value={step + Number(choice === q.answer)} aria-label={ko ? "문제 진행" : "Quiz progress"}/>
+      <h3 lang="en">{q.situation}</h3>
       {options.map((option) => (
         <button
           className={"answer " + (option === choice ? "selected" : "")}
           type="button"
           key={option}
+          lang="en"
+          aria-pressed={choice===option}
           onClick={() => setChoice(option)}
         >
           {option}

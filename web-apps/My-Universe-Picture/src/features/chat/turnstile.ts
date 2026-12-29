@@ -91,6 +91,7 @@ export function useTurnstile(enabled: boolean) {
   const host = useRef<HTMLDivElement>(null);
   const widget = useRef<{ api: Turnstile; id: string } | null>(null);
   const token = useRef("");
+  const expiresAt = useRef(0);
   const [challenge, setChallenge] = useState<{
     status: Challenge;
     errorCode?: string;
@@ -103,6 +104,8 @@ export function useTurnstile(enabled: boolean) {
     function update(next: Challenge, value = "", errorCode?: string) {
       if (!active) return;
       token.current = value;
+      // A suspended tab may resume before the widget delivers expired-callback.
+      expiresAt.current = value ? Date.now() + 300_000 : 0;
       setChallenge({ status: next, errorCode });
     }
     void loadTurnstile()
@@ -162,7 +165,7 @@ export function useTurnstile(enabled: boolean) {
   }
 
   function consume() {
-    const value = token.current;
+    const value = Date.now() < expiresAt.current ? token.current : "";
     token.current = "";
     setChallenge({ status: "waiting" });
     return value;

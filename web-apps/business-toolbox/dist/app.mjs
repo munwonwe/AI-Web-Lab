@@ -57,7 +57,7 @@ const navGroups=[
 const allNav=navGroups.flatMap(([,rows])=>rows)
 const basicNav=new Set(['welcome','home','sales','break','goal','products','reports','cashflow','tasks','guides','settings'])
 const screens=Object.assign(Object.create(null),{
-  welcome:shop=>welcome(shop,{...view,theme:data.theme}),home:shop=>dashboard(expandShop(shop),dashboardExtras(shop,view)+dashboardOutlook(shop)),
+  welcome:shop=>welcome(expandShop(shop),{...view,theme:data.theme}),home:shop=>dashboard(expandShop(shop),dashboardExtras(shop,view)+dashboardOutlook(shop)),
   cashflow:shop=>cashflowPage(shop,view),improve:shop=>improvePage(shop,view),guides:shop=>guidesPage(shop,view),tasks:shop=>tasksPage(shop,view),
   break:breakPage,monthly:monthlyPage,goal:goalPage,products:shop=>productsPage(shop,view),
   labor:laborPage,channels:shop=>channelsPage(shop)+channelExtras(shop,view),simulation:simulationPage,investment:shop=>investmentPage(shop)+startupExtras(shop,view,data.shops),diagnosis:shop=>diagnosisPage(expandShop(shop),healthPanel(shop)),records:recordsPage,settings:settingsPage,

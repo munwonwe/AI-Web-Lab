@@ -31,6 +31,8 @@ export function Owner() {
             </div>
           </div>
           {profile.about && <p className="prose">{profile.about}</p>}
+          <p className="prose">전자공학과 하드웨어를 바탕으로 회로, 센서, 모터와 펌웨어를 다루고 소프트웨어와 AI를 연결하는 창작에 관심이 있어요.</p>
+          <a className="subtle owner-portal-link" href="../">AI-Web-Lab의 다른 작업들 ↗</a>
           {!!fields.length && (
             <dl>
               {fields.map(([label, value]) => (

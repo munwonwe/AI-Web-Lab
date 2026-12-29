@@ -308,7 +308,7 @@ if (page === 'home' && !reduced.matches && !read('sessionStorage','hwaro-intro')
   write('sessionStorage','hwaro-intro','seen')
   app.insertAdjacentHTML('beforeend',view.intro())
   const intro = byId<HTMLDialogElement>('intro')
-  intro.showModal()
+  intro.show()
   intro.addEventListener('cancel',event => { event.preventDefault(); endIntro() })
   introTimer = window.setTimeout(endIntro,1300)
 }

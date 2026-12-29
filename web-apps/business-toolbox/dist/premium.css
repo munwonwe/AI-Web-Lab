@@ -90,3 +90,28 @@ body { background:radial-gradient(ellipse at 83% 0%, #e0f2ea,transparent 48%), l
   :is(.btn,.iconbtn,.navitem,.mobile-tab,.mx-day,.tool-link) { transition:none }
   :is(.btn,.iconbtn,.mobile-tab,.mx-day,.tool-link):active { scale:1 }
 }
+
+body,:root[data-theme=dark] body{background:var(--bg)}
+body[data-screen=welcome] .landing-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;min-height:0;padding:clamp(20px,4vw,56px);border:0;border-radius:9px;background:#123e39;box-shadow:none}
+.landing-hero:before,.landing-hero:after,:root .hero:before,:root .hero:after{display:none}
+.landing-copy h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.04em;margin:0;color:#fff}
+.landing-copy .landing-summary{font-size:16px;line-height:1.75;max-width:38ch;margin:14px 0 23px;color:#e1f3eb}
+.ledger{color:var(--ink);background:var(--panel);padding:22px 26px;border-radius:6px;min-width:0}
+.ledger h2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;align-items:center;font-size:18px;overflow-wrap:anywhere}
+.ledger small{font-size:12px;color:var(--muted)}
+.ledger dl{margin:14px 0 0}
+.ledger dl div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.ledger dd{margin:0;font-weight:750;font-variant-numeric:tabular-nums;color:var(--accent)}
+.landing-section:has(.task-directory){margin-block:34px}
+.task-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-block:1px solid var(--line)}
+.task-directory a{padding:19px;display:grid;align-content:start;gap:7px;border-bottom:1px solid var(--line);color:var(--accent);text-decoration:none}
+.task-directory a:hover{background:var(--pale)}
+.task-directory span{font-size:14px;color:var(--muted);line-height:1.55}
+.shell :is(.panel,.metric){background:var(--panel);border-radius:8px;box-shadow:none}
+.shell .panel .panel{border:0;border-top:1px solid var(--line);border-radius:0;padding-inline:0}
+.shell h1{font-size:clamp(24px,2.3vw,32px)}
+.ledger-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+:root .dashboard-overview .hero{background:#123f3c;border-radius:9px;padding:22px;box-shadow:none}
+:root .hero-amount strong{font-size:clamp(26px,3.4vw,52px);font-variant-numeric:tabular-nums}
+.shell table{font-variant-numeric:tabular-nums}
+@media(max-width:930px){.task-directory{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-screen=welcome] .landing-hero{grid-template-columns:1fr;gap:16px}.ledger{padding:15px}.ledger dl div{padding:7px 0}.task-directory a{padding:13px}.ledger-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ledger-actions .btn{padding-inline:5px;font-size:13px}}

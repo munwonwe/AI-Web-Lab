@@ -1,8 +1,8 @@
 # AI-Web-Lab
 
-AI 기반 웹 개발 및 실험 연구소입니다. **DREAMSCAPE EDITION**의 세계 탐험에서 다섯 웹 프로젝트를 목록과 인터랙티브 도시 지도로 찾아볼 수 있습니다.
+AI 기반 웹 개발 및 실험 연구소입니다. **Cyberpunk Metropolis**의 도시 탐험에서 다섯 웹 프로젝트를 목록과 인터랙티브 도시 지도로 찾아볼 수 있습니다.
 
-포털은 정적 HTML, CSS, JavaScript 모듈과 Canvas, Web Audio API로 구성됩니다. 7가지 가상 도시 환경은 브라우저 현지 시각, 수동 선택 또는 랜덤 모드로 전환됩니다. 환경음은 기본적으로 꺼져 있으며 사용자가 재생할 때만 생성합니다. 포털 소스와 WebP 자산은 `portal/`에 있습니다. [Dreamscape 개발 및 자산 안내](docs/DREAMSCAPE.md)
+포털은 정적 HTML, CSS, JavaScript 모듈과 Canvas, Web Audio API로 구성됩니다. 7가지 가상 도시 환경은 브라우저 현지 시각, 수동 선택 또는 랜덤 모드로 전환됩니다. 환경음은 기본적으로 꺼져 있으며 사용자가 재생할 때만 생성합니다. 포털 소스와 WebP 자산은 `portal/`에 있습니다. [도시 환경 개발 및 자산 안내](docs/DREAMSCAPE.md)
 
 개발을 시작하려면 `git clone https://github.com/munwonwe/AI-Web-Lab.git`으로 통합 저장소를 받습니다. VS Code에서는 AI-Web-Lab 폴더를 열고 앱별 명령은 해당 `web-apps/` 하위 디렉터리에서 실행합니다. My-Universe-Picture의 기존 VS Code 실행 프로필을 사용하려면 그 앱 폴더를 별도 창에서 엽니다. GitHub Desktop에서는 **File → Clone repository → URL**에서 통합 저장소 주소를 사용합니다.
 

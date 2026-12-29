@@ -155,7 +155,7 @@ try {
     await expect(page).toHaveURL(site);
     const menu = page.getByRole('button', { name: '메뉴 열기' });
     if (await menu.isVisible()) await menu.click();
-    await page.getByRole('link', { name: '테스트용 웹앱', exact: true }).click();
+    await page.locator('#primary-nav').getByRole('link', { name: '도시 탐험', exact: true }).click();
     await expect(page).toHaveURL(url('web-apps/'));
 
     for (const { folder, label, routes } of apps) {
@@ -194,6 +194,26 @@ try {
   assert.deepEqual([...problems], []);
   await page.close();
   report('PASS storage isolation and reload with synthetic preferences');
+  if (prefix.protocol === 'http:') {
+    for (const width of [1440,360]) {
+      const sample=await browser.newPage({viewport:{width,height:800},reducedMotion:'reduce'});
+      await sample.goto(url('business-toolbox/'));
+      await expect(sample.locator('.ledger')).toContainText('가상 예시');
+      await expect(sample.locator('.ledger')).toContainText('8,333,334원');
+      await sample.getByRole('link',{name:'계산기 바로 사용하기'}).click();
+      const monthly=sample.getByLabel('월 총판매액',{exact:true});
+      await monthly.fill('-1');
+      await expect(monthly).toHaveAttribute('aria-invalid','true');
+      await monthly.fill('12000000');
+      await monthly.blur();
+      await sample.reload();
+      await expect(monthly).toHaveValue('12,000,000');
+      await sample.goto(url('business-toolbox/#welcome'));
+      await expect(sample.locator('.ledger')).toContainText('12,000,000원');
+      await sample.close();
+      report('PASS Business Toolbox monthly sales, invalid input and persistence at '+width);
+    }
+  }
 
   if (originalOrigin) {
     const original = new URL('/', originalOrigin).href;

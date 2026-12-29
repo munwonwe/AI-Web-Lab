@@ -63,61 +63,9 @@ export function VillageMap({ stamps, ko }: { stamps: string[]; ko: boolean }) {
         ))}
       </svg>
       <div className="map-pins">
-        {places.map(([id, title, kr], i) => (
+        {places.map(([id, title, kr]) => (
           <a key={id} href={"#/place/" + id} className="pin">
-            <svg viewBox="0 0 100 78" aria-hidden="true">
-              <ellipse
-                cx="53"
-                cy="69"
-                rx="40"
-                ry="7"
-                fill="#65764e"
-                opacity=".4"
-              />
-              <path
-                d="M15 34H80V66H15Z"
-                fill={
-                  [
-                    "#e0bf93",
-                    "#e5cb9d",
-                    "#ad9e8f",
-                    "#c48058",
-                    "#d9c5a3",
-                    "#c9a17c",
-                    "#a7c2ae",
-                    "#c0977c",
-                  ][i]
-                }
-              />
-              <path
-                d={
-                  [
-                    "M7 37L48 7L88 37Z",
-                    "M8 39L22 19H73L88 39Z",
-                    "M10 35L29 10L47 35L65 10L86 35Z",
-                    "M5 36L21 21H82L95 36Z",
-                    "M7 36L49 10L89 36Z",
-                    "M7 36L16 23H84L93 36Z",
-                    "M10 36Q50 -7 90 36Z",
-                    "M10 37V27L50 12L90 27V37Z",
-                  ][i]
-                }
-                fill={
-                  [
-                    "#6d5347",
-                    "#955747",
-                    "#534e61",
-                    "#435653",
-                    "#7d604b",
-                    "#b3654b",
-                    "#5a7971",
-                    "#7b4444",
-                  ][i]
-                }
-              />
-              <path d="M43 66V50Q50 40 57 50V66" fill="#455044" />
-              <path d="M22 43h11v12H22zm44 0h8v12h-8z" fill="#f9e0a0" />
-            </svg>
+            <img src={import.meta.env.BASE_URL + id + ".webp"} alt="" loading="lazy" />
             <span>
               {ko ? kr : title}
               {stamps.includes(id) ? " ✓" : ""}

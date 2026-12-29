@@ -18,7 +18,7 @@ export const places = [
     "immigration",
     "Immigration Office",
     "입국 심사대",
-    "Issue your first village passport.",
+    "Get your first village passport.",
     "⌂",
   ],
   [
@@ -140,7 +140,7 @@ const raw = [
         "Does introduces a present simple yes/no question.",
       ],
       [
-        "Buy one ticket back as well as out.",
+        "Ask for a ticket that covers both the outward and return journeys.",
         "A return ticket, please.",
         "A single ticket, please.",
         "A platform ticket, please.",
@@ -234,7 +234,7 @@ const raw = [
         "Where do I change trains?",
         "Is the train direct?",
         "How much is the fare?",
-        "Change trains means transfer.",
+        "To change trains is to transfer from one train to another.",
       ],
       [
         "Your ticket says “Off-peak only.” What are you checking?",
@@ -265,7 +265,7 @@ const raw = [
         "Look for the person in the green coat.",
         "Look under the green coat.",
         "Look at the green building.",
-        "In can describe what a person is wearing.",
+        "“In” can describe what a person is wearing.",
       ],
       [
         "Give a conditional rendezvous instruction.",
@@ -536,7 +536,7 @@ export const programs = raw.map(
 );
 export const cafe = questions([
   [
-    "Greet the barista and order your chosen items.",
+    "Point to your choices on the menu and order politely.",
     "Could I have these, please?",
     "Do you have me?",
     "You had these yesterday.",
@@ -545,7 +545,7 @@ export const cafe = questions([
   [
     "Change your drink to tea.",
     "Could I have tea instead?",
-    "Could I drink the menu?",
+    "Could I see the menu?",
     "Did I have tea yesterday?",
     "Instead signals a substitution.",
   ],

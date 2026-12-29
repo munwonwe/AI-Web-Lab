@@ -92,7 +92,7 @@ try {
         ? `The real browser challenge returned ${code}. A Worker answer was unverified.`
         : 'The real browser challenge did not complete. A Worker answer was unverified.');
     }
-    const question = page.getByPlaceholder('질문을 입력하세요.');
+    const question = page.getByRole('textbox', { name: '질문', exact: true });
     await question.fill('안녕하세요. 이 다락방을 한 문장으로 소개해 주세요.');
     const send = page.getByRole('button', { name: '전송', exact: true });
     const answer = page.waitForResponse(response =>
@@ -105,7 +105,7 @@ try {
     assert.ok(typeof text === 'string' && text.trim(), 'The response did not contain an answer.');
     await expect(page.locator('.chat-answer-heading')).toBeVisible();
     await expect(question).toHaveValue('');
-    await expect(send).toBeDisabled();
+    await expect(page.locator('.chat-form [type="submit"]')).toBeDisabled();
     report('PASS live Turnstile token and Worker answer on the integrated site');
   } else {
     report('UNRUN live question and answer');

@@ -22,7 +22,7 @@ test("miniroom, audio, stored skin and responsive layout under Pages base", asyn
         .evaluate((image: HTMLImageElement) => image.naturalWidth),
     )
     .toBeGreaterThan(1400);
-  await expect(page.locator(".room-image")).toHaveAttribute("src", /dreamscape\/rain-room\.webp/);
+  await expect(page.locator(".room-image")).toHaveAttribute("src", /cozy\/twilight\/rain\.webp/);
   await page.screenshot({
     path: info.outputPath("home-desktop.png"),
     fullPage: true,
@@ -131,6 +131,32 @@ test("restricted browser storage falls back to defaults", async ({ page }) => {
   ).toBeVisible();
   await page.getByRole("button", { name: "효과 켜짐" }).click();
   await expect(page.locator(".rain")).toHaveCount(0);
+});
+
+test("cozy room hotspots, lighting, weather and independent sound settings",async({page})=>{
+  await page.goto(base);
+  await page.getByRole("button",{name:"미니룸 램프"}).click();
+  await expect(page.locator(".attic-scene")).toHaveAttribute("data-lights","off");
+  await page.getByRole("button",{name:"눈 내리는 겨울밤"}).click();
+  await expect(page.locator(".room-image")).toHaveAttribute("src",/cozy\/twilight\/winter\.webp/);
+  await page.getByLabel("환경음 선택").selectOption("rain");
+  await expect(page.getByRole("button",{name:"빗소리 재생"})).toBeVisible();
+  await page.getByRole("button",{name:"랜덤"}).click();
+  await expect(page.locator(".site")).not.toHaveAttribute("data-environment","winter");
+  await page.getByText("다락방 설정",{exact:true}).click();
+  await page.getByRole("slider",{name:/애니메이션 강도/}).fill("35");
+  await expect(page.locator(".room-effects")).toHaveCSS("opacity","0.35");
+  await page.reload();
+  await expect(page.locator(".room-effects")).toHaveCSS("opacity","0.35");
+  await page.getByRole("link",{name:"책장에서 작은 책상 열기"}).click();
+  await expect(page).toHaveURL(/#\/journal$/);
+  await page.goto(base);
+  await expect(page.locator(".attic-scene")).toHaveAttribute("data-lights","off");
+  await page.getByRole("link",{name:"사진 액자에서 기억의 벽 열기"}).click();
+  await expect(page).toHaveURL(/#\/board\/gallery$/);
+  await page.goto(base);
+  await page.getByRole("link",{name:"찻잔에서 Attic AI 열기"}).click();
+  await expect(page).toHaveURL(/#\/chat$/);
 });
 
 test("legacy preferences survive the new room and environment settings", async ({page}) => {
