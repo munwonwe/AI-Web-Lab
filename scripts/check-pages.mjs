@@ -153,6 +153,8 @@ try {
     assert.match(await missing.text(), /페이지를 찾을 수 없습니다/);
     await page.getByRole('link', { name: 'AI-Web-Lab 연구소 홈', exact: true }).click();
     await expect(page).toHaveURL(site);
+    // Before CSS loads, the mobile toggle can briefly appear at desktop widths.
+    await page.waitForLoadState('load');
     const menu = page.getByRole('button', { name: '메뉴 열기' });
     if (await menu.isVisible()) await menu.click();
     await page.locator('#primary-nav').getByRole('link', { name: '도시 탐험', exact: true }).click();
