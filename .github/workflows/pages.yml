@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [business-toolbox, hwaro-samjung, Frontier, EnglishTown, My-Universe-Picture]
+        app: [business-toolbox, hwaro-samjung, Frontier, EnglishTown, My-Universe-Picture, Inner-Universe]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,7 +63,7 @@ jobs:
           cache: npm
           cache-dependency-path: web-apps/*/package-lock.json
       - run: |
-          for app in hwaro-samjung Frontier EnglishTown My-Universe-Picture; do
+          for app in hwaro-samjung Frontier EnglishTown My-Universe-Picture Inner-Universe; do
             npm --prefix "web-apps/$app" ci
           done
           python3 scripts/pages.py --output "$RUNNER_TEMP/pages/AI-Web-Lab"

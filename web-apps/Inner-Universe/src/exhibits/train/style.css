@@ -1,0 +1,19 @@
+.rail-house{min-height:calc(100svh - 66px);background:linear-gradient(#132337 20%,#263344 52%,#0d1a29);padding:20px clamp(12px,6vw,110px) 60px;color:#e9f4fc;text-align:center}
+.rail-house header{max-width:1040px;display:flex;align-items:center;gap:20px;justify-content:space-between;margin:0 auto 18px;padding:9px 20px;border:4px ridge #465261;border-radius:10px;background:repeating-linear-gradient(0deg,#0d1522,#111a2b 3px);color:#ffb465;text-shadow:0 0 10px #ff813f;letter-spacing:.18em}
+.rail-house header>span{font:clamp(19px,3vw,31px) monospace}.rail-house header b{font-weight:500}
+.rail-window{height:clamp(190px,32vh,390px);max-width:1040px;border-radius:46px;overflow:hidden;margin:auto;position:relative;border:10px solid #0d1929;box-shadow:0 2px 0 2px #72879b,0 -4px 1px 3px #546677;background:#171e30}
+.rail-land,.rail-land svg,.rail-window canvas{width:100%;height:100%}
+.rail-window canvas{position:absolute;inset:0;touch-action:none}.rail-window span,.rail-window strong{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding:18px;font:bold clamp(18px,3.5vw,34px) serif;color:#0b2b3e;pointer-events:none;overflow-wrap:anywhere;text-shadow:0 1px 6px white}
+.rail-window strong{color:#fff1df;text-shadow:0 2px 8px #111a2b;background:#2d14313b}
+.rail-mountains,.rail-city,.rail-posts{animation:rail-shift 98s linear infinite}.rail-city{animation-duration:38s}.rail-posts{animation-duration:9s}.rail-fast .rail-mountains{animation-duration:32s}.rail-fast .rail-city{animation-duration:11s}.rail-fast .rail-posts{animation-duration:3s}.rail-still *{animation-play-state:paused!important}
+.rail-bench{position:relative;margin:18px auto 0;max-width:1020px;height:52px;border-radius:26px 26px 4px 4px;background:repeating-linear-gradient(90deg,#29404f,#203546 79px,#0f2434 80px,#385467 82px);box-shadow:0 -4px 15px #081928 inset,0 -2px 0 #768493}
+.rail-bench svg{position:absolute;width:85px;bottom:10px;left:12%;filter:drop-shadow(0 0 18px #ffc676)}.rail-bench span{position:absolute;right:11%;bottom:11px;padding:8px 18px;background:#f5ce89;color:#112031;transform:rotate(-6deg)}
+.rail-house section{max-width:840px;margin:auto;animation:rail-arrival .7s ease-out}.rail-house h2{font:clamp(19px,2.2vw,27px)/1.55 serif;color:#ffe2bd}
+.rail-house button,.rail-house input{margin:5px;max-width:96%;overflow-wrap:anywhere}.rail-house button svg{display:block;margin:auto}.rail-house button[aria-pressed=true]{background:#29516a;color:white;border-color:#78d5f5}
+.rail-house label{display:block;padding:8px}.rail-house input{width:min(320px,96%)}.rail-house .rail-touch{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0d2131d9}
+.rail-house button.rail-pass{margin-top:18px;padding:16px 26px;border-radius:3px;letter-spacing:.15em;background:#f3d29c;color:#191f34;border-right:18px double #a67048;box-shadow:3px 6px 0 #161c29}
+.rail-letter{max-width:480px;transform-origin:top;background:linear-gradient(151deg,#fce2c8 35%,#ffeacb 36%);color:#292432;box-shadow:0 4px 16px #091423;padding:10px;margin:16px auto;animation:rail-unfold .8s ease-out;overflow-wrap:anywhere}
+.rail-holes{width:210px;height:30px;margin:8px auto;background:radial-gradient(circle,#ffa575 24%,transparent 26%) 0 0/30px 30px}
+.rail-still section,.rail-still .rail-letter{animation:none}.rail-house button svg{width:46px;height:46px}
+@keyframes rail-shift{to{transform:translateX(-840px)}}@keyframes rail-arrival{from{opacity:0;transform:translateX(22px)}}@keyframes rail-unfold{from{transform:rotateX(-78deg)}}
+@media(max-width:600px){.rail-house header small{display:none}.rail-house header{gap:4px;letter-spacing:.02em;padding:8px 12px}.rail-bench{height:34px}.rail-house button{margin:3px;padding:7px 10px}.rail-window{height:200px}.rail-house .rail-bench svg{width:64px}.rail-house{padding:12px 8px 64px}.rail-house .rail-bench span{right:3%;font-size:14px}}

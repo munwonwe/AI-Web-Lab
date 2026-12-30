@@ -1,0 +1,22 @@
+.ie-room{--lamp:#8affe0;display:grid;grid-template-columns:52% 48%;align-items:center;min-height:calc(100svh - 66px);background:radial-gradient(ellipse at 25%,#17515a,#091621 70%);overflow-wrap:anywhere}
+.ie-room.ie-amber{--lamp:#ffd295;background:radial-gradient(ellipse at 25%,#684429,#1a1718 70%)}
+.ie-room h2{font:normal clamp(1.65rem,3.5vw,3.4rem)/1.2 serif;margin:.6em 0;color:var(--lamp)}
+.ie-drawing{border:4px double #c99058;box-shadow:0 0 0 14px #241f1f,0 0 0 16px #9d7965,0 2rem 5rem #0008;margin:3rem auto;width:82%;background:#201e21}
+.ie-drawing svg{width:100%;display:block}
+.ie-led,.ie-order{display:flex;justify-content:space-around;padding:1em 0;color:var(--lamp);letter-spacing:.08em}
+.ie-panel{margin:2rem 6%;max-width:36rem;min-width:0;position:relative}
+.ie-panel label,.ie-panel output,.ie-panel details,.ie-order,.ie-panel textarea{display:block;margin:.8em 0}
+.ie-panel textarea{max-width:100%;width:100%}
+.ie-panel small{color:var(--lamp);letter-spacing:.1em}
+.ie-panel output,.ie-order{font-size:1.2rem;text-align:center;background:#080e15;color:var(--lamp);padding:.7rem;border:1px solid #987758}
+.ie-panel button{margin:.2rem;border-radius:.4rem;border-color:#d6a36d73;min-width:44px}
+.ie-panel summary{cursor:pointer;padding:.6rem;color:var(--lamp)}
+.ie-panel .ie-handle{border:4px double #d29e65;padding:1.1rem 1.8rem;background:linear-gradient(#765239,#282429);color:#fff4de}
+.ie-dial{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.ie-dial button{padding:.4rem}
+.ie-grid{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,16rem);margin:auto}
+.ie-grid span,.ie-order span{display:inline-block;padding:.6rem;border:1px solid #dedbb657;text-align:center}
+.ie-panel .ie-on{background:var(--lamp);color:#122a32}
+@keyframes ie-slide{from{transform:scaleX(0)}}
+.ie-light{position:absolute;height:2px;background:var(--lamp);top:-1rem;width:85%;transform-origin:left;animation:ie-slide .8s ease}
+@media(max-width:800px){.ie-room{display:block;padding:2rem 0}.ie-drawing{margin:0 auto 3rem;width:min(78%,390px)}.ie-led{padding:.25rem}.ie-panel{margin:1rem auto;padding:0 1rem}.ie-order{font-size:1rem}}

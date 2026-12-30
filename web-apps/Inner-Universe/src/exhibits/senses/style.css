@@ -1,0 +1,20 @@
+.iu-senses{position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff;background:#091822;min-height:calc(100svh - 66px);padding:4svh 4% 32px;display:flex;align-items:center;flex-direction:column}
+.iu-senses header{color:white;text-shadow:0 1px 8px #071822}
+.iu-senses h2{font:400 clamp(28px,3vw,54px)/1.3 Batang,serif;margin:8px 0}
+.iu-senses small{letter-spacing:.16em}
+.iu-senses button{margin:4px}
+.iu-senses button[aria-pressed=true]{background:#a0f4de;color:#0c342e}
+.iu-senses .bsWindows{display:flex;justify-content:center;gap:1.25vw;min-height:240px;height:48svh;width:min(1080px,100%);padding:15px 0}
+.iu-senses .bsWindows button{height:100%;flex:1;padding:0;margin:0;position:relative;overflow:hidden;border-radius:300px 300px 12px 12px;transition:.54s cubic-bezier(.2,.68,.45,1);border:1px solid #95b1bb;touch-action:pan-x}
+.iu-senses .bsWindows button[aria-pressed=true]{flex:1.55;box-shadow:0 0 22px #b1ecda70;border:2px solid #ffedbb}
+.iu-senses .bsWindows svg{position:absolute;inset:0;width:100%;height:100%}
+.iu-senses .bsWindows span{position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(transparent,#071322dd 65%);padding:44px 4px 14px;color:white;font-family:Batang,serif;font-size:clamp(16px,1.5vw,24px)}
+.iu-senses .bsField{width:max(100%,calc((100svh - 66px) * 1.778));aspect-ratio:16/9;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:-1}
+.iu-senses .bsField svg,.iu-senses .bsField canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.iu-senses .bsField.bsFrozen{width:min(95%,80svh);position:relative;inset:auto;transform:none;margin:1rem 0}
+.iu-senses .bsField.bsPortrait{width:min(88%,28svh);aspect-ratio:9/16}
+.iu-senses .bsConsole{margin-top:auto;max-width:900px;background:#071420dc;padding:12px clamp(12px,2vw,28px);border-radius:22px}
+.iu-senses .bsConsole label{display:inline-grid;gap:5px;width:42%;margin:4px 3%}
+.iu-senses .bsConsole input{width:100%;min-width:0}
+.iu-senses .bsConsole p{margin:6px 0}
+@media(max-width:560px){.iu-senses .bsWindows span{writing-mode:vertical-rl;text-align:left;display:flex;align-items:center;padding:40px 0 12px;letter-spacing:.14em}.iu-senses .bsWindows{height:44svh}.iu-senses .bsConsole{font-size:15px}}

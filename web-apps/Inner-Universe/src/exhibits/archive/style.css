@@ -1,0 +1,16 @@
+.iu-archive{display:flex;align-items:center;min-height:calc(100svh - 66px);background:#0b1924;color:#fff4e4}
+.iu-archive .avTable{width:60%;order:2;touch-action:pan-y;position:relative;text-align:center;overflow:hidden}
+.iu-archive .avTable>div{transition:transform .33s;mask-image:radial-gradient(ellipse 72% 68%,#000 54%,transparent)}
+.iu-archive .avTable svg{width:100%;display:block}
+.iu-archive .avTable span{display:block;letter-spacing:.13em;color:#ecc888;overflow-wrap:anywhere;margin:.7em}
+.iu-archive .avTools{width:40%;padding:4% 0 4% 5%}
+.iu-archive small{color:#dda969;letter-spacing:.18em}
+.iu-archive h2{font:400 clamp(30px,3.2vw,64px)/1.4 Batang,serif;margin:.35em 0;color:#e6fff4}
+.iu-archive button{margin:4px 6px 4px 0}
+.iu-archive button i{display:inline-block;vertical-align:middle;margin-right:7px;width:14px;height:18px;border-radius:70% 40% 70% 60%;transform:rotate(30deg)}
+.iu-archive button[aria-pressed=true]{border-color:#f8c781;background:#424136;color:#ffe9b9}
+.iu-archive input:not([type=checkbox]):not([type=color]),.iu-archive label{display:block;width:100%;margin:.6em 0}
+.iu-archive fieldset{margin:1rem 0;border:1px solid #c09a6c;min-width:0}
+.iu-archive .aLiquid{transform-origin:0 330px;transition:transform .8s .13s}
+.iu-archive .avTable:active .aLiquid{transform:rotate(-8deg)}
+@media(max-width:850px){.iu-archive{display:block}.iu-archive .avTable{width:100%;max-width:420px;margin:auto}.iu-archive .avTools{width:100%;padding:5%}}

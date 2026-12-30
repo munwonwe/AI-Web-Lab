@@ -1,0 +1,9 @@
+.cin-house{color:#fce9c2;text-align:center;padding:26px 10px 60px;background:radial-gradient(ellipse at top,#72342c,#1c0e1a 75%);min-height:calc(100svh - 66px)}
+.cin-house h2{font:2rem Georgia,serif;margin:8px auto 16px}.cin-house small{letter-spacing:.25em;color:#f4c686}
+.cin-curtain{max-width:960px;padding:18px 12% 45px;position:relative;overflow:hidden;margin:auto;box-shadow:0 12px 70px #0e0817 inset,0 7px 80px #190911;background:repeating-linear-gradient(94deg,#490b1d,#882432 20px,#330719 40px);border-top:4px double #d6a664}
+.cin-projection{display:flex;min-height:130px;align-items:center;justify-content:center;aspect-ratio:2;background:#180e17;box-shadow:0 0 50px #ffd79477;overflow:hidden;max-height:35vh;margin:auto}
+.cin-projection>div{flex:1}.cin-projection svg{display:block;width:100%}.cin-move{animation:cin-fade 2.65s ease both}.cin-seats{position:absolute;bottom:-31px;left:0;width:100%;height:70px;background:radial-gradient(ellipse at bottom,#160a13 40%,#582032 72%,#aa5843 74%,transparent 76%) 0 0/72px 100%}
+.cin-house section{max-width:850px;margin:20px auto}.cin-house button,.cin-house input{margin:4px;max-width:100%}.cin-house button[aria-pressed=true]{color:#261320;background:#ffc887}.cin-house label{display:block}.cin-house input[type=checkbox]{width:22px;vertical-align:middle}
+.cin-roll{display:flex;flex-wrap:wrap;justify-content:center}.cin-roll>div{padding:6px;border-block:5px dashed #ffe0a688;background:#1a0b14;margin:5px}
+@keyframes cin-fade{from{opacity:.25;filter:sepia(.75);transform:scale(1.09)}30%{opacity:1}to{transform:scale(1)}}
+@media(max-width:650px){.cin-curtain{padding:10px 5% 42px}.cin-house button{padding:8px 11px}.cin-house{padding-top:14px}}

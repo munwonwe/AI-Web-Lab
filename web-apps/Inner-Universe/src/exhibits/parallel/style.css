@@ -1,0 +1,15 @@
+.iu-parallel{min-height:calc(100svh - 66px);background:#efe1c4;color:#352c2a;text-align:center;padding:2.5svh 3% 40px;box-shadow:inset 0 0 120px #7344212e}
+.iu-parallel h2{font:400 clamp(28px,3.3vw,54px)/1.25 Batang,serif;margin:8px 0 18px}
+.iu-parallel small{letter-spacing:.13em;color:#78472e}
+.iu-parallel .pmTriptych{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(6px,2vw,32px);max-width:950px;margin:auto}
+.iu-parallel .pmTriptych svg{display:block;margin:auto;width:100%;max-height:34svh}
+.iu-parallel .pmTriptych>div>div{filter:saturate(.68);opacity:.82;transition:.5s}
+.iu-parallel .pmTriptych>.pmLit>div{filter:saturate(1.15) drop-shadow(0 6px 6px #5c3e2640);opacity:1}
+.iu-parallel .pmTriptych strong{display:block;margin:7px 0;color:#783b23}
+.iu-parallel p{margin:.5rem 0}
+.iu-parallel .pmDesk{border-top:1px solid #a88060;margin:.8rem auto 0;padding-top:.75rem;max-width:920px}
+.iu-parallel button,.iu-parallel input{max-width:100%;margin:5px;color:#3d332b;border:1px solid #927658;background:#f7ebd6;border-radius:3px}
+.iu-parallel button:hover,.iu-parallel button[aria-pressed=true],.iu-parallel button.primary{color:#fff1d9;background:#78472e}
+.iu-parallel label{display:inline-block;margin:.3rem .5rem}
+.iu-parallel input::placeholder{color:#806751}
+@media(max-width:570px){.iu-parallel .pmTriptych button,.iu-parallel .pmTriptych strong{font-size:14px;margin:6px 0;padding:4px}.iu-parallel .pmTriptych p{font-size:14px;line-height:1.55}.iu-parallel .pmTriptych>div{min-width:0;overflow-wrap:anywhere}.iu-parallel .pmDesk label{margin:0}}
