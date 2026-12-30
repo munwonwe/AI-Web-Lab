@@ -1,6 +1,6 @@
 # AI-Web-Lab
 
-AI 기반 웹 개발 및 실험 연구소입니다. **Cyberpunk Metropolis**의 도시 탐험에서 다섯 웹 프로젝트를 목록과 인터랙티브 도시 지도로 찾아볼 수 있습니다.
+AI 기반 웹 개발 및 실험 연구소입니다. **Cyberpunk Metropolis**의 도시 탐험에서 여섯 웹 프로젝트를 목록과 인터랙티브 도시 지도로 찾아볼 수 있습니다.
 
 포털은 정적 HTML, CSS, JavaScript 모듈과 Canvas, Web Audio API로 구성됩니다. 7가지 가상 도시 환경은 브라우저 현지 시각, 수동 선택 또는 랜덤 모드로 전환됩니다. 환경음은 기본적으로 꺼져 있으며 사용자가 재생할 때만 생성합니다. 포털 소스와 WebP 자산은 `portal/`에 있습니다. [도시 환경 개발 및 자산 안내](docs/DREAMSCAPE.md)
 
@@ -14,6 +14,7 @@ Node.js 24.22.3, npm, Python 3를 사용합니다. 각 앱은 아래 디렉터�
 | --- | --- | --- |
 | [business-toolbox](web-apps/business-toolbox/) | `python3 -m http.server 3000 --bind 127.0.0.1` · `/` | `node --test tests/*.test.mjs` |
 | [hwaro-samjung](web-apps/hwaro-samjung/) | `npm ci`, `npm run dev` · `/hwaro-samjung/` | `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run test:browser` (`CHROMIUM_PATH`) |
+| [내면의 우주](web-apps/Inner-Universe/) | npm ci, npm run dev · /Inner-Universe/ | npm run typecheck, npm run lint, npm test, npm run test:rooms, npm run build, npm run test:e2e |
 | [Frontier](web-apps/Frontier/) | `npm ci`, `npm run dev` · `/Frontier/` | `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run test:e2e` (`FRONTIER_CHROMIUM`) |
 | [EnglishTown](web-apps/EnglishTown/) | `npm ci`, `npm run dev` · `/` | `npm run build`, `npm test` (`CHROMIUM_PATH`) |
 | [My-Universe-Picture](web-apps/My-Universe-Picture/) | `npm ci`, `npm run dev` · `/My-Universe-Picture/` | `npm run lint`, `npm test`, `npm run build`, `npm run test:e2e` (`PLAYWRIGHT_CHROMIUM_EXECUTABLE`) |
@@ -25,7 +26,7 @@ Node.js 24.22.3, npm, Python 3를 사용합니다. 각 앱은 아래 디렉터�
 저장소 루트에서 앱별 의존성을 설치한 뒤 포털 미리보기를 실행합니다.
 
 ```bash
-for app in hwaro-samjung Frontier EnglishTown My-Universe-Picture; do
+for app in hwaro-samjung Frontier EnglishTown My-Universe-Picture Inner-Universe; do
   npm --prefix "web-apps/$app" ci || exit 1
 done
 node scripts/preview-site.mjs

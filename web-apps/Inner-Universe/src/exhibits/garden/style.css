@@ -1,0 +1,13 @@
+.bot-house{min-height:calc(100svh - 66px);padding:20px 12px 54px;background:radial-gradient(ellipse at top left,#fff8e7,#e5e1c6 60%,#cfceb0);color:#233f36;text-align:center}
+.bot-house header{display:flex;align-items:center;justify-content:space-between;max-width:780px;margin:0 auto 16px;border-bottom:1px solid #756848}
+.bot-house h2{font:clamp(23px,3vw,32px) serif;margin:10px 0}.bot-house small{letter-spacing:.18em}
+.bot-paper{max-width:clamp(640px,75vh,1000px);margin:auto;background:#fffaee;padding:clamp(8px,1.6vw,20px);box-shadow:0 8px 38px #55432c32}
+.bot-view{position:relative}.bot-draw{touch-action:none;cursor:crosshair}.bot-land svg{width:100%;display:block}.bot-caption{font:18px serif;margin-top:14px}.bot-house small{color:#425442}
+.bot-house section{max-width:780px;margin:auto}.bot-house button{color:#243e32;background:transparent;border:1px solid #807557;margin:4px;padding:8px 14px;font-weight:550}
+.bot-house button:hover,.bot-house button[aria-pressed=true]{background:#325645;color:#fff8df;border-color:#325645}
+.bot-house button.primary{background:#844932;color:#fff9eb;border-color:#844932}
+.bot-house button.bot-place{position:absolute;transform:translate(-50%,-50%);margin:0;padding:0;border:1px dashed #315740;border-radius:50%;width:clamp(28px,8vw,44px);height:clamp(28px,8vw,44px);min-width:0;min-height:0;background:#fffce194;color:#193c30;font-size:20px}
+.bot-house button.bot-place[aria-pressed=true]{background:#823f29;color:white}
+.bot-sprout{animation:bot-grow .5s ease-out}.bot-still .bot-sprout{animation:none}
+@keyframes bot-grow{from{opacity:.2;translate:0 12px}}
+@media(max-width:560px){.bot-house small{font-size:11px}.bot-house button{padding:7px 11px;margin:3px}.bot-house{padding:10px 8px 60px}.bot-house section p{line-height:1.65}.bot-caption{font-size:16px}}

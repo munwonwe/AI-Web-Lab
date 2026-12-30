@@ -15,6 +15,15 @@ case "${1:-}" in
     npm run build
     npm run test:browser
     ;;
+  Inner-Universe)
+    cd "$root/web-apps/Inner-Universe"
+    npm run typecheck
+    npm run lint
+    npm test
+    npm run test:rooms
+    npm run build
+    npm run test:e2e
+    ;;
   Frontier)
     cd "$root/web-apps/Frontier"
     npm run typecheck
@@ -38,7 +47,7 @@ case "${1:-}" in
     npm run test:e2e:fullstack
     ;;
   *)
-    printf '%s\n' 'Supply one of the five app directory names.' >&2
+    printf '%s\n' 'Supply one of the six app directory names.' >&2
     exit 2
     ;;
 esac

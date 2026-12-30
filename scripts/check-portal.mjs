@@ -8,7 +8,7 @@ import { themes, themeForTime, STORAGE_KEY } from '../portal/js/settings.mjs';
 const require = createRequire(new URL('../web-apps/hwaro-samjung/package.json', import.meta.url));
 const { chromium, expect } = require('@playwright/test');
 const viewports = [{width:1920,height:1080},{width:1440,height:900},{width:1280,height:720},{width:768,height:1024},{width:390,height:844},{width:360,height:800}];
-const folders = ['business-toolbox','hwaro-samjung','Frontier','EnglishTown','My-Universe-Picture'];
+const folders = ['business-toolbox','hwaro-samjung','Frontier','EnglishTown','My-Universe-Picture','Inner-Universe'];
 const screenshotDir = process.env.DREAMSCAPE_SCREENSHOTS;
 const themeName = id => themes.find(theme => theme.id === id).name;
 

@@ -22,6 +22,7 @@ function report(message, level = 'notice') {
 }
 
 const apps = [
+  { folder: 'Inner-Universe', label: '내면의 우주', routes: ['#/gallery', '#/passport', '#/collection', '#/settings', '#/work/worlds'] },
   { folder: 'business-toolbox', label: '사장님 계산기', routes: [
     '#home', '#sales', '#records', '#tasks', '#break', '#goal', '#monthly', '#cashflow',
     '#costs', '#products', '#materials', '#stock', '#labor', '#workforce', '#channels',
@@ -160,6 +161,19 @@ try {
     await page.locator('#primary-nav').getByRole('link', { name: '도시 탐험', exact: true }).click();
     await expect(page).toHaveURL(url('web-apps/'));
 
+    await page.goto(site);
+    await page.locator('.metro-lines a[href="Inner-Universe/"]').click();
+    await expect(page.getByRole('heading', {name:'내면의 우주'})).toBeVisible();
+    await page.getByRole('link', {name:'도시로 돌아가기'}).click();
+    await expect(page.locator('.city-map')).toBeVisible();
+    await page.getByRole('button', {name:'밤의 천문관 선택'}).click();
+    await page.locator('.map-detail a').click();
+    await expect(page).toHaveURL(url('Inner-Universe/'));
+    await page.getByRole('link', {name:'천문관 열기'}).click();
+    await page.getByRole('link', {name:'도시로 돌아가기'}).click();
+    await expect(page.locator('.city-map')).toBeVisible();
+    await page.locator('[data-mode=list]').click();
+
     for (const { folder, label, routes } of apps) {
       const app = url(`${folder}/`);
       await page.getByRole('link', { name: label, exact: true }).click();
@@ -221,7 +235,7 @@ try {
     const original = new URL('/', originalOrigin).href;
     for (const viewport of viewports) {
       const comparison = await browser.newPage({ viewport, reducedMotion: 'reduce' });
-      for (const { folder } of apps) {
+      for (const { folder } of apps.filter(app => app.folder !== 'Inner-Universe')) {
         try {
           await checkDocument(comparison, url(`${folder}/`, original), viewport.width);
           const previousHeading = await comparison.locator('h1').first().innerText();

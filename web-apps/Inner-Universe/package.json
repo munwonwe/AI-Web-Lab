@@ -1,0 +1,36 @@
+{
+  "name": "inner-universe",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5186",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src tests",
+    "test": "vitest run src",
+    "test:e2e": "playwright test",
+    "test:book": "playwright test --config qa/book.config.ts -g \"whole observatory\"",
+    "rooms": "node server/rooms.mjs",
+    "test:rooms": "node --test server/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.562.0",
+    "three": "^0.182.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0",
+    "typescript": "~5.9.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.182.0",
+    "@playwright/test": "^1.57.0",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.50.0"
+  }
+}

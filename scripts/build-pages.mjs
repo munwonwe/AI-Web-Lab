@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const SITE_PATH = '/AI-Web-Lab/';
 const staticApp = 'business-toolbox';
-const viteApps = ['hwaro-samjung', 'Frontier', 'EnglishTown', 'My-Universe-Picture'];
+const viteApps = ['hwaro-samjung', 'Frontier', 'EnglishTown', 'My-Universe-Picture','Inner-Universe'];
 const sections = ['web-apps','research','experiments','prototypes','archive','about','settings'];
 const formerDestination = /\/\/(?:munwonwe\.github\.io\/|(?:github\.com|codeload\.github\.com|raw\.githubusercontent\.com)\/munwonwe\/|api\.github\.com\/repos\/munwonwe\/)(?:business-toolbox|hwaro-samjung|Frontier|EnglishTown|My-Universe-Picture)(?=$|[/?#.'"\s])/i;
 const webExtensions = new Set(['.html','.css','.js','.mjs','.json','.svg','.webmanifest']);
